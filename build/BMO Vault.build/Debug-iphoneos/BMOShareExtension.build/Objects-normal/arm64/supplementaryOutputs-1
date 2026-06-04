@@ -1,0 +1,23 @@
+{
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Models/LibrarySnapshot.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/LibrarySnapshot.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/LibrarySnapshot.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/LibrarySnapshot.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/LibrarySnapshot.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/LibrarySnapshot.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Models/MediaFile.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/MediaFile.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/MediaFile.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/MediaFile.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/MediaFile.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/MediaFile.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Models/Tag.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/Tag.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/Tag.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/Tag.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/Tag.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMOShareExtension.build/Objects-normal/arm64/Tag.swiftdeps"
+  }
+}

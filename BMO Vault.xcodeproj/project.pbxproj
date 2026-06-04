@@ -1,0 +1,1042 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		304447C22FCFDDCB00AAAF37 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304447C12FCFDDCA00AAAF37 /* WidgetKit.framework */; };
+		304447C42FCFDDCB00AAAF37 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304447C32FCFDDCB00AAAF37 /* SwiftUI.framework */; };
+		304447D52FCFDDCE00AAAF37 /* BMOWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		64BE645A477AAF87E2191FE1 /* YouTubeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 87085EFF7EA38E8559BACF67 /* YouTubeKit */; };
+		8D0000280000000000000100 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D0000280000000000000000 /* Assets.xcassets */; };
+		8D0001010000000000000000 /* BMO_VaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000010000000000000000 /* BMO_VaultApp.swift */; };
+		8D0001030000000000000000 /* PlaybackMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000030000000000000000 /* PlaybackMode.swift */; };
+		8D0001050000000000000000 /* LibrarySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000050000000000000000 /* LibrarySnapshot.swift */; };
+		8D0001060000000000000000 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000060000000000000000 /* Playlist.swift */; };
+		8D0001070000000000000000 /* URLBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000070000000000000000 /* URLBookmark.swift */; };
+		8D0001080000000000000000 /* MediaImportReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000080000000000000000 /* MediaImportReport.swift */; };
+		8D0001090000000000000000 /* URLBookmarkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000090000000000000000 /* URLBookmarkService.swift */; };
+		8D00010A0000000000000000 /* MediaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000A0000000000000000 /* MediaLibrary.swift */; };
+		8D00010B0000000000000000 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000B0000000000000000 /* AudioSessionManager.swift */; };
+		8D00010C0000000000000000 /* PlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000C0000000000000000 /* PlaybackService.swift */; };
+		8D00010D0000000000000000 /* NowPlayingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000D0000000000000000 /* NowPlayingService.swift */; };
+		8D00010E0000000000000000 /* MetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000E0000000000000000 /* MetadataService.swift */; };
+		8D00010F0000000000000000 /* SleepTimerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000F0000000000000000 /* SleepTimerService.swift */; };
+		8D0001110000000000000000 /* TagsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000110000000000000000 /* TagsViewModel.swift */; };
+		8D0001120000000000000000 /* PlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000120000000000000000 /* PlayerViewModel.swift */; };
+
+		8D0001140000000000000000 /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000140000000000000000 /* LibraryViewModel.swift */; };
+		8D0001150000000000000000 /* TagsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000150000000000000000 /* TagsView.swift */; };
+		8D0001160000000000000000 /* ImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000160000000000000000 /* ImportView.swift */; };
+		8D0001170000000000000000 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000170000000000000000 /* PlayerView.swift */; };
+		8D0001180000000000000000 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000180000000000000000 /* LibraryView.swift */; };
+		8D0001190000000000000000 /* URLBookmarksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000190000000000000000 /* URLBookmarksView.swift */; };
+		8D00011A0000000000000000 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001A0000000000000000 /* SettingsView.swift */; };
+		8D00011B0000000000000000 /* MusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001B0000000000000000 /* MusicView.swift */; };
+		8D00011C0000000000000000 /* MiniPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001C0000000000000000 /* MiniPlayerBar.swift */; };
+		8D00011D0000000000000000 /* ChunkyButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001D0000000000000000 /* ChunkyButton.swift */; };
+		8D00011E0000000000000000 /* AudioOnlyToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001E0000000000000000 /* AudioOnlyToggle.swift */; };
+		8D00015F0000000000000000 /* SpinningVinylView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00005F0000000000000000 /* SpinningVinylView.swift */; };
+		8D0001600000000000000000 /* UIImage+DominantColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00006A0000000000000000 /* UIImage+DominantColor.swift */; };
+		8D00011F0000000000000000 /* MediaCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001F0000000000000000 /* MediaCardView.swift */; };
+		8D0001200000000000000000 /* BMOBezelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000200000000000000000 /* BMOBezelView.swift */; };
+		8D0001210000000000000000 /* WaveformView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000210000000000000000 /* WaveformView.swift */; };
+		8D0001220000000000000000 /* URL+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000220000000000000000 /* URL+Helpers.swift */; };
+		8D0001230000000000000000 /* FileManager+AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000230000000000000000 /* FileManager+AppGroup.swift */; };
+		8D0001240000000000000000 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000240000000000000000 /* Color+Theme.swift */; };
+		8D0001250000000000000000 /* UTType+BMO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000250000000000000000 /* UTType+BMO.swift */; };
+		8D0001260000000000000000 /* AVPlayer+Observers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000260000000000000000 /* AVPlayer+Observers.swift */; };
+		8D0001270000000000000000 /* View+RoundedHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000270000000000000000 /* View+RoundedHUD.swift */; };
+		8D0001290000000000000000 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8D0000290000000000000000 /* Localizable.strings */; };
+		8D00012D0000000000000000 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00002B0000000000000000 /* ShareViewController.swift */; };
+		8D00012E0000000000000000 /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00002C0000000000000000 /* ShareView.swift */; };
+		8D00012F0000000000000000 /* ShareExtensionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000100000000000000000 /* ShareExtensionViewModel.swift */; };
+		8D0001300000000000000000 /* BMOBezelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000200000000000000000 /* BMOBezelView.swift */; };
+		8D0001310000000000000000 /* ChunkyButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00001D0000000000000000 /* ChunkyButton.swift */; };
+		8D0001320000000000000000 /* Color+Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000240000000000000000 /* Color+Theme.swift */; };
+		8D0001330000000000000000 /* View+RoundedHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000270000000000000000 /* View+RoundedHUD.swift */; };
+		8D0001340000000000000000 /* BMOShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 8D0000510000000000000000 /* BMOShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8D0001460000000000000000 /* LibrarySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000050000000000000000 /* LibrarySnapshot.swift */; };
+		8D0001470000000000000000 /* Playlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000060000000000000000 /* Playlist.swift */; };
+		8D0001480000000000000000 /* URLBookmark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000070000000000000000 /* URLBookmark.swift */; };
+		8D0001490000000000000000 /* MediaImportReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000080000000000000000 /* MediaImportReport.swift */; };
+		8D00014A0000000000000000 /* URLBookmarkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000090000000000000000 /* URLBookmarkService.swift */; };
+		8D00014B0000000000000000 /* MediaLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000A0000000000000000 /* MediaLibrary.swift */; };
+		8D00014C0000000000000000 /* MetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000E0000000000000000 /* MetadataService.swift */; };
+		8D00014D0000000000000000 /* URL+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000220000000000000000 /* URL+Helpers.swift */; };
+		8D00014E0000000000000000 /* FileManager+AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000230000000000000000 /* FileManager+AppGroup.swift */; };
+		8D00014F0000000000000000 /* UTType+BMO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000250000000000000000 /* UTType+BMO.swift */; };
+		8D0001500000000000000000 /* ShareImportManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000520000000000000000 /* ShareImportManager.swift */; };
+		8D0001510000000000000000 /* YouTubeBookmarkSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000540000000000000000 /* YouTubeBookmarkSearchService.swift */; };
+		8D0001560000000000000000 /* UtilityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0001550000000000000000 /* UtilityBridge.swift */; };
+		8D0001570000000000000000 /* UtilityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0001550000000000000000 /* UtilityBridge.swift */; };
+		8D0001590000000000000000 /* PlaybackPositionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0001580000000000000000 /* PlaybackPositionManager.swift */; };
+		8D00015B0000000000000000 /* VaultStorageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00015A0000000000000000 /* VaultStorageManager.swift */; };
+		8D00015D0000000000000000 /* BMOVideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00015C0000000000000000 /* BMOVideoPlayerView.swift */; };
+		8D5B1B022B8C3E9F00000102 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D5B1A022B8C3E9F00000002 /* Tag.swift */; };
+		8D5B1C022B8C3E9F00000144 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D5B1A022B8C3E9F00000002 /* Tag.swift */; };
+		8D5B2B042B8C3E9F00000104 /* MediaFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D5B2A042B8C3E9F00000004 /* MediaFile.swift */; };
+		8D5B2C042B8C3E9F00000145 /* MediaFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D5B2A042B8C3E9F00000004 /* MediaFile.swift */; };
+		BMO0001010000000000000001 /* BMOSoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0000010000000000000001 /* BMOSoundManager.swift */; };
+		BMO0001020000000000000002 /* BMOFaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0000020000000000000002 /* BMOFaceView.swift */; };
+		BMO0001030000000000000003 /* Its BMO Time.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BMO0000030000000000000003 /* Its BMO Time.mp3 */; };
+		BMO0001040000000000000004 /* Who wants to play video games.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BMO0000040000000000000004 /* Who wants to play video games.mp3 */; };
+		BMO0001050000000000000005 /* YAYY BMO.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BMO0000050000000000000005 /* YAYY BMO.mp3 */; };
+		BMO0001060000000000000006 /* it goes in my butt.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BMO0000060000000000000006 /* it goes in my butt.mp3 */; };
+		BMO0001070000000000000007 /* well hello there.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BMO0000070000000000000007 /* well hello there.mp3 */; };
+		BMO0002010000000000000001 /* MiniBMOLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */; };
+		BMO0002020000000000000001 /* MiniBMOLiveActivity.swift in Sources (Widget) */ = {isa = PBXBuildFile; fileRef = BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */; };
+		BMO0003010000000000000001 /* BMOLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0003000000000000000001 /* BMOLiveActivityManager.swift */; };
+		BMO0004010000000000000001 /* BMOConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0004000000000000000001 /* BMOConfig.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		304447D32FCFDDCE00AAAF37 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8D0000400000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 304447BE2FCFDDCA00AAAF37;
+			remoteInfo = BMOWidgetExtension;
+		};
+		8D0001350000000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8D0000400000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8D0000420000000000000000;
+			remoteInfo = BMOShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8D0000600000000000000000 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8D0001340000000000000000 /* BMOShareExtension.appex in Embed App Extensions */,
+				304447D52FCFDDCE00AAAF37 /* BMOWidgetExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BMOWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		304447C12FCFDDCA00AAAF37 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		304447C32FCFDDCB00AAAF37 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		8D0000010000000000000000 /* BMO_VaultApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMO_VaultApp.swift; sourceTree = "<group>"; };
+		8D0000030000000000000000 /* PlaybackMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackMode.swift; sourceTree = "<group>"; };
+		8D0000050000000000000000 /* LibrarySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibrarySnapshot.swift; sourceTree = "<group>"; };
+		8D0000060000000000000000 /* Playlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Playlist.swift; sourceTree = "<group>"; };
+		8D0000070000000000000000 /* URLBookmark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLBookmark.swift; sourceTree = "<group>"; };
+		8D0000080000000000000000 /* MediaImportReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaImportReport.swift; sourceTree = "<group>"; };
+		8D0000090000000000000000 /* URLBookmarkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLBookmarkService.swift; sourceTree = "<group>"; };
+		8D00000A0000000000000000 /* MediaLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaLibrary.swift; sourceTree = "<group>"; };
+		8D00000B0000000000000000 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
+		8D00000C0000000000000000 /* PlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackService.swift; sourceTree = "<group>"; };
+		8D00000D0000000000000000 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
+		8D00000E0000000000000000 /* MetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataService.swift; sourceTree = "<group>"; };
+		8D00000F0000000000000000 /* SleepTimerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimerService.swift; sourceTree = "<group>"; };
+		8D0000100000000000000000 /* ShareExtensionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionViewModel.swift; sourceTree = "<group>"; };
+		8D0000110000000000000000 /* TagsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsViewModel.swift; sourceTree = "<group>"; };
+		8D0000120000000000000000 /* PlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModel.swift; sourceTree = "<group>"; };
+
+		8D0000140000000000000000 /* LibraryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewModel.swift; sourceTree = "<group>"; };
+		8D0000150000000000000000 /* TagsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsView.swift; sourceTree = "<group>"; };
+		8D0000160000000000000000 /* ImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportView.swift; sourceTree = "<group>"; };
+		8D0000170000000000000000 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
+		8D0000180000000000000000 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		8D0000190000000000000000 /* URLBookmarksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLBookmarksView.swift; sourceTree = "<group>"; };
+		8D00001A0000000000000000 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8D00001B0000000000000000 /* MusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicView.swift; sourceTree = "<group>"; };
+		8D00001C0000000000000000 /* MiniPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerBar.swift; sourceTree = "<group>"; };
+		8D00001D0000000000000000 /* ChunkyButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChunkyButton.swift; sourceTree = "<group>"; };
+		8D00001E0000000000000000 /* AudioOnlyToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioOnlyToggle.swift; sourceTree = "<group>"; };
+		8D00005F0000000000000000 /* SpinningVinylView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpinningVinylView.swift; sourceTree = "<group>"; };
+		8D00006A0000000000000000 /* UIImage+DominantColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+DominantColor.swift"; sourceTree = "<group>"; };
+		8D00001F0000000000000000 /* MediaCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCardView.swift; sourceTree = "<group>"; };
+		8D0000200000000000000000 /* BMOBezelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOBezelView.swift; sourceTree = "<group>"; };
+		8D0000210000000000000000 /* WaveformView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveformView.swift; sourceTree = "<group>"; };
+		8D0000220000000000000000 /* URL+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Helpers.swift"; sourceTree = "<group>"; };
+		8D0000230000000000000000 /* FileManager+AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileManager+AppGroup.swift"; sourceTree = "<group>"; };
+		8D0000240000000000000000 /* Color+Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Theme.swift"; sourceTree = "<group>"; };
+		8D0000250000000000000000 /* UTType+BMO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UTType+BMO.swift"; sourceTree = "<group>"; };
+		8D0000260000000000000000 /* AVPlayer+Observers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AVPlayer+Observers.swift"; sourceTree = "<group>"; };
+		8D0000270000000000000000 /* View+RoundedHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+RoundedHUD.swift"; sourceTree = "<group>"; };
+		8D0000280000000000000000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8D0000290000000000000000 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Localizable.strings; sourceTree = "<group>"; };
+		8D00002A0000000000000000 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8D00002B0000000000000000 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		8D00002C0000000000000000 /* ShareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareView.swift; sourceTree = "<group>"; };
+		8D00002D0000000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8D00002E0000000000000000 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8D00002F0000000000000000 /* entitlements.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = entitlements.plist; sourceTree = "<group>"; };
+		8D0000500000000000000000 /* BMO Vault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "BMO Vault.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D0000510000000000000000 /* BMOShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BMOShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D0000520000000000000000 /* ShareImportManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareImportManager.swift; sourceTree = "<group>"; };
+		8D0000530000000000000000 /* BMOShareExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BMOShareExtension.entitlements; sourceTree = "<group>"; };
+		8D0000540000000000000000 /* YouTubeBookmarkSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeBookmarkSearchService.swift; sourceTree = "<group>"; };
+		8D0001550000000000000000 /* UtilityBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UtilityBridge.swift; sourceTree = "<group>"; };
+		8D0001580000000000000000 /* PlaybackPositionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackPositionManager.swift; sourceTree = "<group>"; };
+		8D00015A0000000000000000 /* VaultStorageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultStorageManager.swift; sourceTree = "<group>"; };
+		8D00015C0000000000000000 /* BMOVideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOVideoPlayerView.swift; sourceTree = "<group>"; };
+		8D5B1A022B8C3E9F00000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
+		8D5B2A042B8C3E9F00000004 /* MediaFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFile.swift; sourceTree = "<group>"; };
+		BMO0000010000000000000001 /* BMOSoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOSoundManager.swift; sourceTree = "<group>"; };
+		BMO0000020000000000000002 /* BMOFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOFaceView.swift; sourceTree = "<group>"; };
+		BMO0000030000000000000003 /* Its BMO Time.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "Its BMO Time.mp3"; path = "Sounds/Its BMO Time.mp3"; sourceTree = "<group>"; };
+		BMO0000040000000000000004 /* Who wants to play video games.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "Who wants to play video games.mp3"; path = "Sounds/Who wants to play video games.mp3"; sourceTree = "<group>"; };
+		BMO0000050000000000000005 /* YAYY BMO.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "YAYY BMO.mp3"; path = "Sounds/YAYY BMO.mp3"; sourceTree = "<group>"; };
+		BMO0000060000000000000006 /* it goes in my butt.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "it goes in my butt.mp3"; path = "Sounds/it goes in my butt.mp3"; sourceTree = "<group>"; };
+		BMO0000070000000000000007 /* well hello there.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "well hello there.mp3"; path = "Sounds/well hello there.mp3"; sourceTree = "<group>"; };
+		BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniBMOLiveActivity.swift; path = "BMO Vault/MiniBMOLiveActivity.swift"; sourceTree = "<group>"; };
+		BMO0003000000000000000001 /* BMOLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BMOLiveActivityManager.swift; path = "BMO Vault/Services/BMOLiveActivityManager.swift"; sourceTree = "<group>"; };
+		BMO0004000000000000000001 /* BMOConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BMOConfig.swift; path = BMOConfig.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		304447D82FCFDDCE00AAAF37 /* Exceptions for "BMOWidget" folder in "BMOWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 304447BE2FCFDDCA00AAAF37 /* BMOWidgetExtension */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		304447C52FCFDDCB00AAAF37 /* BMOWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				304447D82FCFDDCE00AAAF37 /* Exceptions for "BMOWidget" folder in "BMOWidgetExtension" target */,
+			);
+			path = BMOWidget;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		304447BC2FCFDDCA00AAAF37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				304447C42FCFDDCB00AAAF37 /* SwiftUI.framework in Frameworks */,
+				304447C22FCFDDCB00AAAF37 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000610000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64BE645A477AAF87E2191FE1 /* YouTubeKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000620000000000000000 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		304447BA2FCFD5A500AAAF37 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */,
+				BMO0003000000000000000001 /* BMOLiveActivityManager.swift */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		304447C02FCFDDCA00AAAF37 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				304447C12FCFDDCA00AAAF37 /* WidgetKit.framework */,
+				304447C32FCFDDCB00AAAF37 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8D0000300000000000000000 = {
+			isa = PBXGroup;
+			children = (
+				8D0000310000000000000000 /* BMO Vault */,
+				304447C52FCFDDCB00AAAF37 /* BMOWidget */,
+				304447C02FCFDDCA00AAAF37 /* Frameworks */,
+				8D0000390000000000000000 /* Products */,
+				304447BA2FCFD5A500AAAF37 /* Recovered References */,
+			);
+			sourceTree = "<group>";
+		};
+		8D0000310000000000000000 /* BMO Vault */ = {
+			isa = PBXGroup;
+			children = (
+				8D0000010000000000000000 /* BMO_VaultApp.swift */,
+				8D0000320000000000000000 /* Models */,
+				8D0000330000000000000000 /* Services */,
+				8D0000340000000000000000 /* ViewModels */,
+				8D0000350000000000000000 /* Views */,
+				8D0000360000000000000000 /* Extensions */,
+				8D0000370000000000000000 /* Resources */,
+				8D0000380000000000000000 /* ShareExtension */,
+				8D00003A0000000000000000 /* SupportingFiles */,
+			);
+			path = "BMO Vault";
+			sourceTree = "<group>";
+		};
+		8D0000320000000000000000 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				8D5B1A022B8C3E9F00000002 /* Tag.swift */,
+				8D0000030000000000000000 /* PlaybackMode.swift */,
+				8D5B2A042B8C3E9F00000004 /* MediaFile.swift */,
+				8D0000050000000000000000 /* LibrarySnapshot.swift */,
+				8D0000060000000000000000 /* Playlist.swift */,
+				8D0000070000000000000000 /* URLBookmark.swift */,
+				8D0000080000000000000000 /* MediaImportReport.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8D0000330000000000000000 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BMO0004000000000000000001 /* BMOConfig.swift */,
+				8D0000090000000000000000 /* URLBookmarkService.swift */,
+				8D0000540000000000000000 /* YouTubeBookmarkSearchService.swift */,
+				8D00000A0000000000000000 /* MediaLibrary.swift */,
+				8D00000B0000000000000000 /* AudioSessionManager.swift */,
+				8D00000C0000000000000000 /* PlaybackService.swift */,
+				8D00000D0000000000000000 /* NowPlayingService.swift */,
+				8D00000E0000000000000000 /* MetadataService.swift */,
+				8D00000F0000000000000000 /* SleepTimerService.swift */,
+				8D0001550000000000000000 /* UtilityBridge.swift */,
+				8D0001580000000000000000 /* PlaybackPositionManager.swift */,
+				8D00015A0000000000000000 /* VaultStorageManager.swift */,
+				BMO0000010000000000000001 /* BMOSoundManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8D0000340000000000000000 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				8D0000100000000000000000 /* ShareExtensionViewModel.swift */,
+				8D0000110000000000000000 /* TagsViewModel.swift */,
+				8D0000120000000000000000 /* PlayerViewModel.swift */,
+
+				8D0000140000000000000000 /* LibraryViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		8D0000350000000000000000 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8D00003B0000000000000000 /* Components */,
+				8D0000150000000000000000 /* TagsView.swift */,
+				8D0000160000000000000000 /* ImportView.swift */,
+				8D0000170000000000000000 /* PlayerView.swift */,
+				8D0000180000000000000000 /* LibraryView.swift */,
+				8D0000190000000000000000 /* URLBookmarksView.swift */,
+				8D00001A0000000000000000 /* SettingsView.swift */,
+				8D00001B0000000000000000 /* MusicView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		8D0000360000000000000000 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				8D0000220000000000000000 /* URL+Helpers.swift */,
+				8D0000230000000000000000 /* FileManager+AppGroup.swift */,
+				8D0000240000000000000000 /* Color+Theme.swift */,
+				8D0000250000000000000000 /* UTType+BMO.swift */,
+				8D0000260000000000000000 /* AVPlayer+Observers.swift */,
+				8D0000270000000000000000 /* View+RoundedHUD.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		8D0000370000000000000000 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8D0000280000000000000000 /* Assets.xcassets */,
+				8D0000290000000000000000 /* Localizable.strings */,
+				8D00002A0000000000000000 /* LaunchScreen.storyboard */,
+				BMO0000030000000000000003 /* Its BMO Time.mp3 */,
+				BMO0000040000000000000004 /* Who wants to play video games.mp3 */,
+				BMO0000050000000000000005 /* YAYY BMO.mp3 */,
+				BMO0000060000000000000006 /* it goes in my butt.mp3 */,
+				BMO0000070000000000000007 /* well hello there.mp3 */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8D0000380000000000000000 /* ShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				8D00002B0000000000000000 /* ShareViewController.swift */,
+				8D00002C0000000000000000 /* ShareView.swift */,
+				8D0000520000000000000000 /* ShareImportManager.swift */,
+				8D00002D0000000000000000 /* Info.plist */,
+				8D0000530000000000000000 /* BMOShareExtension.entitlements */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
+		8D0000390000000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8D0000500000000000000000 /* BMO Vault.app */,
+				8D0000510000000000000000 /* BMOShareExtension.appex */,
+				304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8D00003A0000000000000000 /* SupportingFiles */ = {
+			isa = PBXGroup;
+			children = (
+				8D00002E0000000000000000 /* Info.plist */,
+				8D00002F0000000000000000 /* entitlements.plist */,
+			);
+			path = SupportingFiles;
+			sourceTree = "<group>";
+		};
+		8D00003B0000000000000000 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				8D00001C0000000000000000 /* MiniPlayerBar.swift */,
+				8D00001D0000000000000000 /* ChunkyButton.swift */,
+				8D00001E0000000000000000 /* AudioOnlyToggle.swift */,
+				8D00005F0000000000000000 /* SpinningVinylView.swift */,
+				8D00006A0000000000000000 /* UIImage+DominantColor.swift */,
+				8D00001F0000000000000000 /* MediaCardView.swift */,
+				8D0000200000000000000000 /* BMOBezelView.swift */,
+				8D0000210000000000000000 /* WaveformView.swift */,
+				8D00015C0000000000000000 /* BMOVideoPlayerView.swift */,
+				BMO0000020000000000000002 /* BMOFaceView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		304447BE2FCFDDCA00AAAF37 /* BMOWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 304447D92FCFDDCE00AAAF37 /* Build configuration list for PBXNativeTarget "BMOWidgetExtension" */;
+			buildPhases = (
+				304447BB2FCFDDCA00AAAF37 /* Sources */,
+				304447BC2FCFDDCA00AAAF37 /* Frameworks */,
+				304447BD2FCFDDCA00AAAF37 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				304447C52FCFDDCB00AAAF37 /* BMOWidget */,
+			);
+			name = BMOWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = BMOWidgetExtension;
+			productReference = 304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8D0000410000000000000000 /* BMO Vault */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D0000700000000000000000 /* Build configuration list for PBXNativeTarget "BMO Vault" */;
+			buildPhases = (
+				8D0000630000000000000000 /* Sources */,
+				8D0000610000000000000000 /* Frameworks */,
+				8D0000640000000000000000 /* Resources */,
+				8D0000600000000000000000 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8D0001360000000000000000 /* PBXTargetDependency */,
+				304447D42FCFDDCE00AAAF37 /* PBXTargetDependency */,
+			);
+			name = "BMO Vault";
+			packageProductDependencies = (
+				87085EFF7EA38E8559BACF67 /* YouTubeKit */,
+			);
+			productName = "BMO Vault";
+			productReference = 8D0000500000000000000000 /* BMO Vault.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8D0000420000000000000000 /* BMOShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D0000710000000000000000 /* Build configuration list for PBXNativeTarget "BMOShareExtension" */;
+			buildPhases = (
+				8D0000650000000000000000 /* Sources */,
+				8D0000620000000000000000 /* Frameworks */,
+				8D0000660000000000000000 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BMOShareExtension;
+			productName = BMOShareExtension;
+			productReference = 8D0000510000000000000000 /* BMOShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8D0000400000000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					304447BE2FCFDDCA00AAAF37 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					8D0000410000000000000000 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					8D0000420000000000000000 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+				};
+			};
+			buildConfigurationList = 8D0000720000000000000000 /* Build configuration list for PBXProject "BMO Vault" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 8D0000300000000000000000;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				61FA91121F8D3F08FF24C98B /* XCRemoteSwiftPackageReference "YouTubeKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8D0000390000000000000000 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8D0000410000000000000000 /* BMO Vault */,
+				8D0000420000000000000000 /* BMOShareExtension */,
+				304447BE2FCFDDCA00AAAF37 /* BMOWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		304447BD2FCFDDCA00AAAF37 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000640000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D0000280000000000000100 /* Assets.xcassets in Resources */,
+				8D0001290000000000000000 /* Localizable.strings in Resources */,
+				BMO0001030000000000000003 /* Its BMO Time.mp3 in Resources */,
+				BMO0001040000000000000004 /* Who wants to play video games.mp3 in Resources */,
+				BMO0001050000000000000005 /* YAYY BMO.mp3 in Resources */,
+				BMO0001060000000000000006 /* it goes in my butt.mp3 in Resources */,
+				BMO0001070000000000000007 /* well hello there.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000660000000000000000 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		304447BB2FCFDDCA00AAAF37 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000630000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BMO0004010000000000000001 /* BMOConfig.swift in Sources */,
+				8D0001010000000000000000 /* BMO_VaultApp.swift in Sources */,
+				8D5B1B022B8C3E9F00000102 /* Tag.swift in Sources */,
+				8D0001030000000000000000 /* PlaybackMode.swift in Sources */,
+				8D5B2B042B8C3E9F00000104 /* MediaFile.swift in Sources */,
+				8D0001050000000000000000 /* LibrarySnapshot.swift in Sources */,
+				8D0001060000000000000000 /* Playlist.swift in Sources */,
+				8D0001070000000000000000 /* URLBookmark.swift in Sources */,
+				8D0001080000000000000000 /* MediaImportReport.swift in Sources */,
+				8D0001090000000000000000 /* URLBookmarkService.swift in Sources */,
+				8D0001510000000000000000 /* YouTubeBookmarkSearchService.swift in Sources */,
+				8D00010A0000000000000000 /* MediaLibrary.swift in Sources */,
+				8D00010B0000000000000000 /* AudioSessionManager.swift in Sources */,
+				8D00010C0000000000000000 /* PlaybackService.swift in Sources */,
+				8D00010D0000000000000000 /* NowPlayingService.swift in Sources */,
+				8D00010E0000000000000000 /* MetadataService.swift in Sources */,
+				8D00010F0000000000000000 /* SleepTimerService.swift in Sources */,
+				8D0001560000000000000000 /* UtilityBridge.swift in Sources */,
+				8D0001590000000000000000 /* PlaybackPositionManager.swift in Sources */,
+				8D00015B0000000000000000 /* VaultStorageManager.swift in Sources */,
+				8D0001110000000000000000 /* TagsViewModel.swift in Sources */,
+				8D0001120000000000000000 /* PlayerViewModel.swift in Sources */,
+
+				8D0001140000000000000000 /* LibraryViewModel.swift in Sources */,
+				8D0001150000000000000000 /* TagsView.swift in Sources */,
+				8D0001160000000000000000 /* ImportView.swift in Sources */,
+				8D0001170000000000000000 /* PlayerView.swift in Sources */,
+				8D0001180000000000000000 /* LibraryView.swift in Sources */,
+				8D0001190000000000000000 /* URLBookmarksView.swift in Sources */,
+				8D00011A0000000000000000 /* SettingsView.swift in Sources */,
+				8D00011B0000000000000000 /* MusicView.swift in Sources */,
+				8D00011C0000000000000000 /* MiniPlayerBar.swift in Sources */,
+				8D00011D0000000000000000 /* ChunkyButton.swift in Sources */,
+				8D00011E0000000000000000 /* AudioOnlyToggle.swift in Sources */,
+				8D00015F0000000000000000 /* SpinningVinylView.swift in Sources */,
+				8D0001600000000000000000 /* UIImage+DominantColor.swift in Sources */,
+				8D00011F0000000000000000 /* MediaCardView.swift in Sources */,
+				8D0001200000000000000000 /* BMOBezelView.swift in Sources */,
+				8D0001210000000000000000 /* WaveformView.swift in Sources */,
+				8D00015D0000000000000000 /* BMOVideoPlayerView.swift in Sources */,
+				8D0001220000000000000000 /* URL+Helpers.swift in Sources */,
+				8D0001230000000000000000 /* FileManager+AppGroup.swift in Sources */,
+				8D0001240000000000000000 /* Color+Theme.swift in Sources */,
+				8D0001250000000000000000 /* UTType+BMO.swift in Sources */,
+				8D0001260000000000000000 /* AVPlayer+Observers.swift in Sources */,
+				8D0001270000000000000000 /* View+RoundedHUD.swift in Sources */,
+				BMO0001010000000000000001 /* BMOSoundManager.swift in Sources */,
+				BMO0001020000000000000002 /* BMOFaceView.swift in Sources */,
+				BMO0002010000000000000001 /* MiniBMOLiveActivity.swift in Sources */,
+				BMO0003010000000000000001 /* BMOLiveActivityManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8D0000650000000000000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D5B1C022B8C3E9F00000144 /* Tag.swift in Sources */,
+				8D5B2C042B8C3E9F00000145 /* MediaFile.swift in Sources */,
+				8D0001460000000000000000 /* LibrarySnapshot.swift in Sources */,
+				8D0001470000000000000000 /* Playlist.swift in Sources */,
+				8D0001480000000000000000 /* URLBookmark.swift in Sources */,
+				8D0001490000000000000000 /* MediaImportReport.swift in Sources */,
+				8D00014A0000000000000000 /* URLBookmarkService.swift in Sources */,
+				8D00014B0000000000000000 /* MediaLibrary.swift in Sources */,
+				8D00014C0000000000000000 /* MetadataService.swift in Sources */,
+				8D00012D0000000000000000 /* ShareViewController.swift in Sources */,
+				8D00012E0000000000000000 /* ShareView.swift in Sources */,
+				8D00012F0000000000000000 /* ShareExtensionViewModel.swift in Sources */,
+				8D0001300000000000000000 /* BMOBezelView.swift in Sources */,
+				8D0001310000000000000000 /* ChunkyButton.swift in Sources */,
+				8D0001320000000000000000 /* Color+Theme.swift in Sources */,
+				8D0001330000000000000000 /* View+RoundedHUD.swift in Sources */,
+				8D00014D0000000000000000 /* URL+Helpers.swift in Sources */,
+				8D00014E0000000000000000 /* FileManager+AppGroup.swift in Sources */,
+				8D00014F0000000000000000 /* UTType+BMO.swift in Sources */,
+				8D0001570000000000000000 /* UtilityBridge.swift in Sources */,
+				8D0001500000000000000000 /* ShareImportManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		304447D42FCFDDCE00AAAF37 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 304447BE2FCFDDCA00AAAF37 /* BMOWidgetExtension */;
+			targetProxy = 304447D32FCFDDCE00AAAF37 /* PBXContainerItemProxy */;
+		};
+		8D0001360000000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8D0000420000000000000000 /* BMOShareExtension */;
+			targetProxy = 8D0001350000000000000000 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		304447D62FCFDDCE00AAAF37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BMOWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BMOWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault.BMOWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		304447D72FCFDDCE00AAAF37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BMOWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BMOWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault.BMOWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8D0000800000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8D0000810000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8D0000820000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = "BMO Vault/SupportingFiles/entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"BMO Vault/Resources\"";
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BMO Vault/SupportingFiles/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8D0000830000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_ENTITLEMENTS = "BMO Vault/SupportingFiles/entitlements.plist";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"BMO Vault/Resources\"";
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BMO Vault/SupportingFiles/Info.plist";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8D0000840000000000000000 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "BMO Vault/ShareExtension/BMOShareExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BMO Vault/ShareExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault.BMOShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		8D0000850000000000000000 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = "BMO Vault/ShareExtension/BMOShareExtension.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = DVLJ527NJH;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BMO Vault/ShareExtension/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault.BMOShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		304447D92FCFDDCE00AAAF37 /* Build configuration list for PBXNativeTarget "BMOWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				304447D62FCFDDCE00AAAF37 /* Debug */,
+				304447D72FCFDDCE00AAAF37 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8D0000700000000000000000 /* Build configuration list for PBXNativeTarget "BMO Vault" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D0000820000000000000000 /* Debug */,
+				8D0000830000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8D0000710000000000000000 /* Build configuration list for PBXNativeTarget "BMOShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D0000840000000000000000 /* Debug */,
+				8D0000850000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8D0000720000000000000000 /* Build configuration list for PBXProject "BMO Vault" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D0000800000000000000000 /* Debug */,
+				8D0000810000000000000000 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		61FA91121F8D3F08FF24C98B /* XCRemoteSwiftPackageReference "YouTubeKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/alexeichhorn/YouTubeKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		87085EFF7EA38E8559BACF67 /* YouTubeKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 61FA91121F8D3F08FF24C98B /* XCRemoteSwiftPackageReference "YouTubeKit" */;
+			productName = YouTubeKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8D0000400000000000000000 /* Project object */;
+}

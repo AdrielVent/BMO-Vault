@@ -1,0 +1,24 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/Components/MiniPlayerBar.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Pause",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "Play",
+        "location": {
+          "startingColumn": 55,
+          "startingLine": 36
+        }
+      }
+    ]
+  },
+  "version": 1
+}

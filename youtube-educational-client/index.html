@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classroom Tube Console</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="screen">
+        <div>
+          <p class="eyebrow">Official API / Embedded Player</p>
+          <h1>Classroom Tube Console</h1>
+          <p class="copy">
+            Search educational videos with the official YouTube Data API and watch through the
+            privacy-enhanced embedded player.
+          </p>
+        </div>
+        <div class="badge">Online Player</div>
+      </section>
+
+      <section class="layout">
+        <article class="player-card">
+          <div class="player-shell">
+            <iframe
+              id="playerFrame"
+              title="YouTube embedded player"
+              src="about:blank"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <div id="playerPlaceholder" class="player-placeholder">
+              <span>Pick a video</span>
+            </div>
+          </div>
+          <div class="player-meta">
+            <div>
+              <h2 id="nowTitle">Pick a video</h2>
+              <p id="nowChannel">Search or paste a YouTube link/video ID.</p>
+            </div>
+            <div class="player-actions">
+              <a id="openOnYouTube" class="link-button muted" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                Open on YouTube
+              </a>
+              <button id="copyLink" class="compact" type="button" disabled>Copy Link</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="panel">
+          <form id="searchForm" class="stack">
+            <label for="queryInput">Search</label>
+            <div class="row">
+              <input id="queryInput" name="q" type="search" placeholder="physics, history, coding..." />
+              <select id="maxResults" aria-label="Results per page">
+                <option value="8">8</option>
+                <option value="12">12</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+            <button type="submit">Search</button>
+          </form>
+
+          <form id="directForm" class="stack">
+            <label for="directInput">Open Link Or ID</label>
+            <input id="directInput" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+            <button type="submit">Open In Player</button>
+          </form>
+
+          <p id="status" class="status" aria-live="polite">Ready.</p>
+        </aside>
+      </section>
+
+      <section class="results-wrap">
+        <div class="result-header">
+          <h2>Results</h2>
+          <div class="pager">
+            <button id="prevPage" type="button" disabled>Previous</button>
+            <button id="nextPage" type="button" disabled>Next</button>
+          </div>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

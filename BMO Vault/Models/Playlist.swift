@@ -1,0 +1,26 @@
+import Foundation
+
+struct Playlist: Identifiable, Codable, Hashable, Sendable {
+    let id: UUID
+    var name: String
+    var description: String?
+    var mediaIDs: [MediaFile.ID]
+    var createdAt: Date
+    var updatedAt: Date
+
+    init(
+        id: UUID = UUID(),
+        name: String,
+        description: String? = nil,
+        mediaIDs: [MediaFile.ID] = [],
+        createdAt: Date = Date(),
+        updatedAt: Date = Date()
+    ) {
+        self.id = id
+        self.name = name
+        self.description = description
+        self.mediaIDs = mediaIDs
+        self.createdAt = createdAt
+        self.updatedAt = updatedAt
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/PlayerView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Player",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 182
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel Timer",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 153
+        }
+      }
+    ]
+  },
+  "version": 1
+}

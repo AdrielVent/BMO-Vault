@@ -1,0 +1,128 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/TagsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Tags",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete Tag",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Create Tag",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "No tags",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 91
+        }
+      },
+      {
+        "comment": "",
+        "key": "Create custom labels for moods, projects, trips, or formats.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tag",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 217
+        }
+      },
+      {
+        "comment": "",
+        "key": "Assign Tag",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 232
+        }
+      },
+      {
+        "comment": "",
+        "key": "No files with this tag",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 180
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove Tag",
+        "location": {
+          "startingColumn": 51,
+          "startingLine": 205
+        }
+      },
+      {
+        "comment": "",
+        "key": "Assign Tag",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 229
+        }
+      },
+      {
+        "comment": "",
+        "key": "New Tag",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 285
+        }
+      },
+      {
+        "comment": "",
+        "key": "Color",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 260
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tag name",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 257
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 288
+        }
+      },
+      {
+        "comment": "",
+        "key": "Create",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 294
+        }
+      }
+    ]
+  },
+  "version": 1
+}

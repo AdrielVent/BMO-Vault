@@ -1,0 +1,72 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/ImportView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Import",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 82
+        }
+      },
+      {
+        "comment": "",
+        "key": "BMO Vault Media Import",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Choose owned local files from Files. Originals stay untouched.",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 22
+        }
+      },
+      {
+        "comment": "",
+        "key": "Importing",
+        "location": {
+          "startingColumn": 54,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Import Local Media from Files",
+        "location": {
+          "startingColumn": 68,
+          "startingLine": 45
+        }
+      },
+      {
+        "comment": "",
+        "key": "Copying into the vault",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 65
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 144
+        }
+      },
+      {
+        "comment": "",
+        "key": "%@ • %@",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 174
+        }
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,128 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/PlaylistsView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Playlists",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 52
+        }
+      },
+      {
+        "comment": "",
+        "key": "New Playlist",
+        "location": {
+          "startingColumn": 20,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Delete Playlist",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "Create Playlist",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 64
+        }
+      },
+      {
+        "comment": "",
+        "key": "Name",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 68
+        }
+      },
+      {
+        "comment": "",
+        "key": "Create",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "Cancel",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 76
+        }
+      },
+      {
+        "comment": "",
+        "key": "No playlists",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 90
+        }
+      },
+      {
+        "comment": "",
+        "key": "Make a queue for driving, focus, or late-night vault sessions.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Playlist",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 215
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add to Playlist",
+        "location": {
+          "startingColumn": 29,
+          "startingLine": 230
+        }
+      },
+      {
+        "comment": "",
+        "key": "Playlist is empty",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 178
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove from Playlist",
+        "location": {
+          "startingColumn": 47,
+          "startingLine": 203
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add Media",
+        "location": {
+          "startingColumn": 37,
+          "startingLine": 227
+        }
+      },
+      {
+        "comment": "",
+        "key": "All files are already in this playlist",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 235
+        }
+      }
+    ]
+  },
+  "version": 1
+}

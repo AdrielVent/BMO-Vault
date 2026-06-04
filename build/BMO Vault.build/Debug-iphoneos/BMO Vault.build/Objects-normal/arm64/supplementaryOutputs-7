@@ -1,0 +1,37 @@
+{
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Services/AudioSessionManager.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AudioSessionManager.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AudioSessionManager.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AudioSessionManager.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AudioSessionManager.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AudioSessionManager.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Services/MediaLibrary.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MediaLibrary.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MediaLibrary.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MediaLibrary.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MediaLibrary.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MediaLibrary.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Services/MetadataService.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MetadataService.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MetadataService.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MetadataService.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MetadataService.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/MetadataService.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Services/NowPlayingService.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/NowPlayingService.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/NowPlayingService.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/NowPlayingService.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/NowPlayingService.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/NowPlayingService.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Services/PlaybackService.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/PlaybackService.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/PlaybackService.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/PlaybackService.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/PlaybackService.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/PlaybackService.swiftdeps"
+  }
+}

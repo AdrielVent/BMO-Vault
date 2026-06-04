@@ -1,0 +1,128 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/LibraryView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Library",
+        "location": {
+          "startingColumn": 30,
+          "startingLine": 156
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search files",
+        "location": {
+          "startingColumn": 62,
+          "startingLine": 160
+        }
+      },
+      {
+        "comment": "",
+        "key": "Shelf",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "BMO Vault",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 15
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld files",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "Loading vault",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 67
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tags",
+        "location": {
+          "startingColumn": 46,
+          "startingLine": 100
+        }
+      },
+      {
+        "comment": "",
+        "key": "Remove Favorite",
+        "location": {
+          "startingColumn": 64,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Favorite",
+        "location": {
+          "startingColumn": 84,
+          "startingLine": 94
+        }
+      },
+      {
+        "comment": "",
+        "key": "Tag Manager",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 129
+        }
+      },
+      {
+        "comment": "",
+        "key": "Bookmarks",
+        "location": {
+          "startingColumn": 35,
+          "startingLine": 143
+        }
+      },
+      {
+        "comment": "",
+        "key": "Import",
+        "location": {
+          "startingColumn": 41,
+          "startingLine": 175
+        }
+      },
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 191
+        }
+      },
+      {
+        "comment": "",
+        "key": "No media yet",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 209
+        }
+      },
+      {
+        "comment": "",
+        "key": "Import owned MP3, M4A, AAC, WAV, MP4, or MOV files.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 212
+        }
+      }
+    ]
+  },
+  "version": 1
+}

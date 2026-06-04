@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'BMO Vault' in project 'BMO Vault'
+➜ Explicit dependency on target 'BMOShareExtension' in project 'BMO Vault'
+Target 'BMOShareExtension' in project 'BMO Vault' (no dependencies)

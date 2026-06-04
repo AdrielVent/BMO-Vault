@@ -1,0 +1,30 @@
+{
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Extensions/AVPlayer+Observers.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AVPlayer+Observers.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AVPlayer+Observers.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AVPlayer+Observers.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AVPlayer+Observers.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/AVPlayer+Observers.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Extensions/Color+Theme.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/Color+Theme.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/Color+Theme.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/Color+Theme.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/Color+Theme.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/Color+Theme.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Extensions/UTType+BMO.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/UTType+BMO.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/UTType+BMO.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/UTType+BMO.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/UTType+BMO.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/UTType+BMO.swiftdeps"
+  },
+  "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Extensions/View+RoundedHUD.swift" : {
+    "const-values" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/View+RoundedHUD.swiftconstvalues",
+    "dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/View+RoundedHUD.d",
+    "diagnostics" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/View+RoundedHUD.dia",
+    "object" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/View+RoundedHUD.o",
+    "swift-dependencies" : "/Users/soestep/Desktop/BMO VAULT/build/BMO Vault.build/Debug-iphoneos/BMO Vault.build/Objects-normal/arm64/View+RoundedHUD.swiftdeps"
+  }
+}

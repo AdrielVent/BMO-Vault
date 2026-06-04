@@ -1,0 +1,128 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/URLBookmarksView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Bookmarks",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 62
+        }
+      },
+      {
+        "comment": "",
+        "key": "No bookmarks",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 21
+        }
+      },
+      {
+        "comment": "",
+        "key": "YouTube Search",
+        "location": {
+          "startingColumn": 17,
+          "startingLine": 69
+        }
+      },
+      {
+        "comment": "",
+        "key": "Open Online",
+        "location": {
+          "startingColumn": 39,
+          "startingLine": 40
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search uses the official YouTube Data API. Results save as Open Online bookmarks.",
+        "location": {
+          "startingColumn": 18,
+          "startingLine": 126
+        }
+      },
+      {
+        "comment": "",
+        "key": "Paste YouTube link or video ID",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 70
+        }
+      },
+      {
+        "comment": "",
+        "key": "YouTube Data API key",
+        "location": {
+          "startingColumn": 25,
+          "startingLine": 89
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search videos",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 93
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Link Or ID",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 85
+        }
+      },
+      {
+        "comment": "",
+        "key": "Search",
+        "location": {
+          "startingColumn": 27,
+          "startingLine": 109
+        }
+      },
+      {
+        "comment": "",
+        "key": "More",
+        "location": {
+          "startingColumn": 31,
+          "startingLine": 119
+        }
+      },
+      {
+        "comment": "",
+        "key": "Searching",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 134
+        }
+      },
+      {
+        "comment": "",
+        "key": "Saved",
+        "location": {
+          "startingColumn": 43,
+          "startingLine": 323
+        }
+      },
+      {
+        "comment": "",
+        "key": "Save Open Online bookmark",
+        "location": {
+          "startingColumn": 53,
+          "startingLine": 323
+        }
+      },
+      {
+        "comment": "",
+        "key": "Open Online",
+        "location": {
+          "startingColumn": 23,
+          "startingLine": 310
+        }
+      }
+    ]
+  },
+  "version": 1
+}

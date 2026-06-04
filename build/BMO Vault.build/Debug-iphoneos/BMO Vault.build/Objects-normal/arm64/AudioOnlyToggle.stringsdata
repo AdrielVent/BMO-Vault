@@ -1,0 +1,32 @@
+{
+  "source": "/Users/soestep/Desktop/BMO VAULT/BMO Vault/Views/Components/AudioOnlyToggle.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Audio Only",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 17
+        }
+      },
+      {
+        "comment": "",
+        "key": "On",
+        "location": {
+          "startingColumn": 33,
+          "startingLine": 19
+        }
+      },
+      {
+        "comment": "",
+        "key": "Off",
+        "location": {
+          "startingColumn": 40,
+          "startingLine": 19
+        }
+      }
+    ]
+  },
+  "version": 1
+}
