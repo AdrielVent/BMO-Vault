@@ -88,18 +88,27 @@ private struct RootTabView: View {
             } else {
                 TabView(selection: $selectedTab) {
                     LibraryView()
+                        .safeAreaInset(edge: .bottom) {
+                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
+                        }
                         .tabItem {
                             Label("Library", systemImage: "music.note.list")
                         }
                         .tag(RootTab.library)
 
                     MusicView()
+                        .safeAreaInset(edge: .bottom) {
+                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
+                        }
                         .tabItem {
                             Label("Music", systemImage: "music.note.list")
                         }
                         .tag(RootTab.music)
 
                     SettingsView()
+                        .safeAreaInset(edge: .bottom) {
+                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
+                        }
                         .tabItem {
                             Label("Settings", systemImage: "gearshape.fill")
                         }
@@ -110,9 +119,6 @@ private struct RootTabView: View {
                 .onChange(of: selectedTab) { _, _ in
                     BMOSoundManager.shared.playClick()
                     UISelectionFeedbackGenerator().selectionChanged()
-                }
-                .safeAreaInset(edge: .bottom) {
-                    GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
                 }
                 .fullScreenCover(isPresented: $showFullPlayer) {
                     PlayerView()
