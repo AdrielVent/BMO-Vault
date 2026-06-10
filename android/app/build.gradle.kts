@@ -24,9 +24,9 @@ android {
         create("release") {
             // CI generates this keystore; local release builds fall back to debug.
             val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH") ?: "release.keystore"
-            val storeFile = rootProject.file(keystorePath)
-            if (storeFile.exists()) {
-                storeFile(storeFile)
+            val keystoreFile = rootProject.file(keystorePath)
+            if (keystoreFile.exists()) {
+                storeFile = keystoreFile
                 storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: "bmovault-ci"
                 keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "bmovault"
                 keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: "bmovault-ci"
