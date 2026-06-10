@@ -8,8 +8,8 @@ import OSLog
 ///    causes a session cycle (silence gap + possible crackling) and is avoided.
 ///  • Mode `.moviePlayback` disables voice processing and system EQ so our own
 ///    EQ tap has full control of the signal path.
-///  • Options include `.allowBluetooth` + `.allowBluetoothA2DP` for reliable
-///    Bluetooth headphone routing, and `.duckOthers` for podcast/video use.
+///  • Options prefer A2DP/AirPlay playback routes instead of HFP voice routes,
+///    which prevents low-bandwidth Bluetooth mode from causing buzz artifacts.
 ///  • Activation is idempotent: calling `configureForPlayback` while the session
 ///    is already active is a no-op, preventing sample-rate cycling.
 @MainActor
@@ -25,6 +25,7 @@ final class AudioSessionManager {
 
     private var isCategorySet = false
     private var isActive = false
+    private var didApplyHardwarePreferences = false
     private let logger = Logger(subsystem: "com.adrielvent5.bmovault", category: "AudioSession")
 
     private init() {}
@@ -44,16 +45,36 @@ final class AudioSessionManager {
             try session.setCategory(
                 .playback,
                 mode: .moviePlayback,
-                options: [.allowBluetoothHFP, .allowBluetoothA2DP, .duckOthers]
+                options: [.allowBluetoothA2DP, .allowAirPlay, .duckOthers]
             )
             isCategorySet = true
-            logger.info("[AudioSession] Category set: playback / moviePlayback / Bluetooth + duckOthers")
+            logger.info("[AudioSession] Category set: playback / moviePlayback / A2DP + AirPlay + duckOthers")
+        }
+
+        if !didApplyHardwarePreferences {
+            applyHardwarePreferences(session)
         }
 
         if !isActive {
             try session.setActive(true, options: [])
             isActive = true
+            BMOEQEngine.shared.requestRenderStateReset()
             logger.info("[AudioSession] Session activated.")
+        }
+    }
+
+    private func applyHardwarePreferences(_ session: AVAudioSession) {
+        do {
+            try session.setPreferredIOBufferDuration(0.0232)
+            didApplyHardwarePreferences = true
+        } catch {
+            logger.error("[AudioSession] Preferred buffer duration failed: \(error.localizedDescription, privacy: .public)")
+        }
+
+        do {
+            try session.setPreferredSampleRate(48_000)
+        } catch {
+            logger.error("[AudioSession] Preferred sample rate failed: \(error.localizedDescription, privacy: .public)")
         }
     }
 
@@ -66,6 +87,7 @@ final class AudioSessionManager {
         do {
             try AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
             isActive = false
+            BMOEQEngine.shared.requestRenderStateReset()
             logger.info("[AudioSession] Session deactivated.")
         } catch {
             logger.error("[AudioSession] Deactivation failed: \(error.localizedDescription, privacy: .public)")

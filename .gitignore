@@ -1,6 +1,17 @@
+# Local Python caches
 .venv/
-*.pyc
 __pycache__/
-.venv/
 *.pyc
-__pycache__/
+
+# JavaScript dependencies
+node_modules/
+
+# Xcode/user-local build state
+build/
+DerivedData/
+*.xcarchive/
+*.xcuserstate
+xcuserdata/
+
+# macOS noise
+.DS_Store

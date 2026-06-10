@@ -12,6 +12,8 @@ struct PlayerView: View {
     @State private var pendingSeekTime: TimeInterval = 0
     @State private var isSeeking = false
     @State private var showLandscapeControls = false
+    @State private var showStudyMarkerComposer = false
+    @State private var studyMarkerText = ""
 
     @State private var isFileImporterPresented = false
     @State private var isBMOImportAnimating = false
@@ -141,6 +143,7 @@ struct PlayerView: View {
                     
                     progressSliderView
                     progressTimeLabelsView
+                    studyControlsView
                     
                     transportControlsView
 
@@ -208,6 +211,20 @@ struct PlayerView: View {
                         }
                     }
                 }
+            }
+            .alert("Study Marker", isPresented: $showStudyMarkerComposer) {
+                TextField("Note", text: $studyMarkerText)
+
+                Button("Save") {
+                    viewModel.addStudyMarker(text: studyMarkerText)
+                    studyMarkerText = ""
+                }
+
+                Button("Cancel", role: .cancel) {
+                    studyMarkerText = ""
+                }
+            } message: {
+                Text(displayedSeekText)
             }
             .task(id: viewModel.currentMedia?.id) {
                 if let media = viewModel.currentMedia {
@@ -366,16 +383,57 @@ struct PlayerView: View {
     }
 
     private var progressSliderView: some View {
-        Slider(
-            value: Binding(
-                get: { displayedSeekTime },
-                set: { pendingSeekTime = $0 }
-            ),
-            in: 0...max(viewModel.duration, 1),
-            onEditingChanged: handleSeekEditingChanged
-        )
-        .tint(BMOTheme.mint)
-        .padding(.horizontal, 4)
+        ZStack(alignment: .center) {
+            Slider(
+                value: Binding(
+                    get: { displayedSeekTime },
+                    set: { pendingSeekTime = $0 }
+                ),
+                in: 0...max(viewModel.duration, 1),
+                onEditingChanged: handleSeekEditingChanged
+            )
+            .tint(BMOTheme.mint)
+            .padding(.horizontal, 4)
+
+            if viewModel.isStudyModeEnabled {
+                studyMarkerTimelineOverlay
+            }
+        }
+        .frame(height: 40)
+    }
+
+    @ViewBuilder
+    private var studyMarkerTimelineOverlay: some View {
+        let markers = visibleStudyMarkers
+
+        if !markers.isEmpty {
+            GeometryReader { proxy in
+                ForEach(markers) { marker in
+                    Button {
+                        viewModel.seek(to: marker)
+                    } label: {
+                        Image(systemName: marker.kind == .bookmark ? "bookmark.fill" : "note.text")
+                            .font(.system(size: 11, weight: .black))
+                            .foregroundStyle(Color.bmoScreenInk)
+                            .frame(width: 18, height: 24)
+                            .background(Color.bmoYellow, in: Capsule())
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(Color.black.opacity(0.65), lineWidth: 2)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .position(
+                        x: markerX(for: marker, width: proxy.size.width),
+                        y: proxy.size.height * 0.5
+                    )
+                    .accessibilityLabel("Study marker \(timeText(marker.timestamp))")
+                    .accessibilityHint(marker.text)
+                }
+            }
+            .padding(.horizontal, 10)
+            .allowsHitTesting(true)
+        }
     }
 
     private var progressTimeLabelsView: some View {
@@ -386,6 +444,74 @@ struct PlayerView: View {
         }
         .font(.caption.monospacedDigit())
         .foregroundStyle(Color.white.opacity(0.8))
+    }
+
+    private var studyControlsView: some View {
+        HStack(spacing: 12) {
+            Toggle(isOn: Binding(
+                get: { viewModel.isStudyModeEnabled },
+                set: { viewModel.setStudyModeEnabled($0) }
+            )) {
+                Label("Study Mode", systemImage: "book.closed.fill")
+                    .font(.subheadline.weight(.black))
+            }
+            .toggleStyle(.button)
+            .tint(BMOTheme.mint)
+
+            if viewModel.isStudyModeEnabled {
+                Button {
+                    studyMarkerText = ""
+                    showStudyMarkerComposer = true
+                } label: {
+                    Label("Mark", systemImage: "bookmark.fill")
+                        .font(.subheadline.weight(.black))
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.bmoYellow)
+                .foregroundStyle(Color.bmoScreenInk)
+
+                studyMarkerMenu
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.spring(response: 0.24, dampingFraction: 0.85), value: viewModel.isStudyModeEnabled)
+    }
+
+    @ViewBuilder
+    private var studyMarkerMenu: some View {
+        if !visibleStudyMarkers.isEmpty {
+            Menu {
+                ForEach(visibleStudyMarkers) { marker in
+                    Button {
+                        viewModel.seek(to: marker)
+                    } label: {
+                        Label("\(timeText(marker.timestamp)) \(marker.text)", systemImage: "play.fill")
+                    }
+                }
+
+                Divider()
+
+                ForEach(visibleStudyMarkers) { marker in
+                    Button(role: .destructive) {
+                        viewModel.removeStudyMarker(marker.id)
+                    } label: {
+                        Label("Delete \(timeText(marker.timestamp))", systemImage: "trash")
+                    }
+                }
+            } label: {
+                Image(systemName: "list.bullet.rectangle")
+                    .font(.system(size: 20, weight: .black))
+                    .frame(width: 38, height: 34)
+            }
+        }
+    }
+
+    private var visibleStudyMarkers: [MediaFile.StudyMarker] {
+        guard viewModel.duration > 0 else { return [] }
+
+        return viewModel.studyMarkers.filter { marker in
+            marker.timestamp.isFinite && marker.timestamp >= 0 && marker.timestamp <= viewModel.duration
+        }
     }
 
     private var speedTitle: String {
@@ -399,7 +525,21 @@ struct PlayerView: View {
     private func timeText(_ value: TimeInterval) -> String {
         guard value.isFinite, value > 0 else { return "0:00" }
         let totalSeconds = Int(value.rounded())
-        return String(format: "%d:%02d", totalSeconds / 60, totalSeconds % 60)
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        let seconds = totalSeconds % 60
+
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+        }
+
+        return String(format: "%d:%02d", minutes, seconds)
+    }
+
+    private func markerX(for marker: MediaFile.StudyMarker, width: CGFloat) -> CGFloat {
+        guard viewModel.duration > 0, width > 0 else { return 0 }
+        let progress = min(max(marker.timestamp / viewModel.duration, 0), 1)
+        return CGFloat(progress) * width
     }
 
     private func handleSeekEditingChanged(_ editing: Bool) {

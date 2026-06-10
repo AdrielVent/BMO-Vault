@@ -10,11 +10,17 @@ import Observation
 final class PlaybackService {
     static let shared = PlaybackService()
 
-    private(set) var currentMedia: MediaFile?
+    private(set) var currentMedia: MediaFile? {
+        didSet {
+            studyMarkers = currentMedia?.studyMarkers ?? []
+        }
+    }
     private(set) var queue: [MediaFile] = []
     private(set) var currentIndex: Int?
     private(set) var isPlaying = false
     private(set) var isAudioOnly = true
+    private(set) var isStudyModeEnabled = UserDefaults.standard.bool(forKey: "bmoStudyModeEnabled")
+    private(set) var studyMarkers: [MediaFile.StudyMarker] = []
     private(set) var currentTime: TimeInterval = 0
     private(set) var duration: TimeInterval = 0
     private(set) var playbackRate: Float = 1.0
@@ -36,6 +42,7 @@ final class PlaybackService {
     private var timeObserverToken: Any?
     private var endObserver: NSObjectProtocol?
     private var interruptionObserver: NSObjectProtocol?
+    private var routeChangeObserver: NSObjectProtocol?
     private var backgroundObserver: NSObjectProtocol?
     private var terminationObserver: NSObjectProtocol?
     private var playerItemStatusObservation: AnyCancellable?
@@ -47,6 +54,7 @@ final class PlaybackService {
     private var lastNowPlayingTick: TimeInterval = -.greatestFiniteMagnitude
     private var fadeTask: Task<Void, Never>?
     private var isRemoteCommandsConfigured = false
+    private static let studyModeKey = "bmoStudyModeEnabled"
 
     private init(
         mediaLibrary: MediaLibrary = .shared,
@@ -147,13 +155,65 @@ final class PlaybackService {
 
         let clampedSeconds = min(max(seconds, 0), max(duration, 0))
         currentTime = clampedSeconds
+        BMOEQEngine.shared.requestRenderStateReset()
 
         player.seek(
             to: CMTime(seconds: clampedSeconds, preferredTimescale: 600),
             toleranceBefore: .zero,
             toleranceAfter: .zero
-        )
+        ) { _ in
+            Task { @MainActor in
+                BMOEQEngine.shared.requestRenderStateReset()
+            }
+        }
         updateNowPlaying()
+    }
+
+    func setStudyModeEnabled(_ isEnabled: Bool) {
+        guard isStudyModeEnabled != isEnabled else { return }
+        isStudyModeEnabled = isEnabled
+        UserDefaults.standard.set(isEnabled, forKey: Self.studyModeKey)
+    }
+
+    func toggleStudyMode() {
+        setStudyModeEnabled(!isStudyModeEnabled)
+    }
+
+    func addStudyMarker(text: String? = nil, kind: MediaFile.StudyMarker.MarkerKind = .bookmark) async {
+        guard let mediaID = currentMedia?.id else { return }
+
+        let timestamp = min(max(currentTime, 0), max(duration, 0))
+        let trimmedText = text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let markerText = trimmedText.isEmpty ? "Marker \(Self.studyMarkerTimestampText(timestamp))" : trimmedText
+
+        do {
+            let updatedMedia = try await mediaLibrary.addStudyMarker(
+                text: markerText,
+                timestamp: timestamp,
+                kind: kind,
+                for: mediaID
+            )
+            replaceMediaInQueues(updatedMedia)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func removeStudyMarker(_ markerID: MediaFile.StudyMarker.ID) async {
+        guard let mediaID = currentMedia?.id else { return }
+
+        do {
+            let updatedMedia = try await mediaLibrary.removeStudyMarker(markerID, for: mediaID)
+            replaceMediaInQueues(updatedMedia)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func seek(to marker: MediaFile.StudyMarker) {
+        seek(to: marker.timestamp)
     }
 
     func setPlaybackRate(_ rate: Float) {
@@ -716,6 +776,18 @@ final class PlaybackService {
             }
         }
 
+        routeChangeObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.routeChangeNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            let reasonValue = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt
+
+            Task { @MainActor in
+                self?.handleAudioRouteChange(reasonValue: reasonValue)
+            }
+        }
+
         backgroundObserver = NotificationCenter.default.addObserver(
             forName: UIApplication.didEnterBackgroundNotification,
             object: nil,
@@ -746,8 +818,10 @@ final class PlaybackService {
         switch type {
         case .began:
             persistCurrentPosition()
+            BMOEQEngine.shared.requestRenderStateReset()
             pause()
         case .ended:
+            BMOEQEngine.shared.requestRenderStateReset()
             let options = AVAudioSession.InterruptionOptions(rawValue: optionsValue ?? 0)
 
             if options.contains(.shouldResume) {
@@ -755,6 +829,21 @@ final class PlaybackService {
             }
         @unknown default:
             break
+        }
+    }
+
+    private func handleAudioRouteChange(reasonValue _: UInt?) {
+        BMOEQEngine.shared.requestRenderStateReset()
+
+        guard isPlaying else { return }
+
+        do {
+            try ensureAudioSessionActive()
+            player.rate = playbackRate
+        } catch {
+            errorMessage = error.localizedDescription
+            isPlaying = false
+            updateNowPlaying()
         }
     }
 
@@ -797,6 +886,20 @@ final class PlaybackService {
             canSkipToNext: canSkipToNext,
             canSkipToPrevious: canSkipToPrevious
         )
+    }
+
+    private static func studyMarkerTimestampText(_ value: TimeInterval) -> String {
+        guard value.isFinite, value > 0 else { return "0:00" }
+        let totalSeconds = Int(value.rounded())
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        let seconds = totalSeconds % 60
+
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+        }
+
+        return String(format: "%d:%02d", minutes, seconds)
     }
 
     private func startReadyItemPlayback(fileURL: URL) {

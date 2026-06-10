@@ -48,7 +48,7 @@ final class EQGainBox {
     // Number of EQ bands (must match BMOEQEngine.bandCount).
     private let bandCount: Int
     // How long (in seconds) to ramp from current → target gain.
-    private static let kSmoothingDurationSeconds: Float = 0.030  // 30 ms
+    private static let kSmoothingDurationSeconds: Float = 0.080  // 80 ms
 
     private let lock = NSLock()
     // Target gains — written from the main thread on every preset/slider change.
@@ -56,6 +56,7 @@ final class EQGainBox {
     // Current (smoothed) gains — maintained entirely on the render thread.
     // Do NOT read/write _currentGains outside of the render callback.
     private var _currentGains: [Float]
+    private var _resetGeneration: UInt64 = 0
 
     init(gains: [Float]) {
         self.bandCount = gains.count
@@ -67,16 +68,22 @@ final class EQGainBox {
     /// Sets new target gains. The render thread will interpolate toward them.
     func write(_ gains: [Float]) {
         lock.lock(); defer { lock.unlock() }
-        _targetGains = gains
+        _targetGains = gains.map { max(-24, min(24, $0)) }
+    }
+
+    func requestStateReset() {
+        lock.lock(); defer { lock.unlock() }
+        _resetGeneration &+= 1
     }
 
     // MARK: Render-thread read (smoothed)
     /// Returns smoothed gains, advancing the interpolation state by `frameCount` frames.
     /// Call ONLY from the Core Audio real-time render thread.
-    func read(frameCount: Int, sampleRate: Float) -> [Float] {
+    func read(frameCount: Int, sampleRate: Float) -> EQGainSnapshot {
         // Snapshot targets under lock (brief, contention is microseconds).
         lock.lock()
         let targets = _targetGains
+        let resetGeneration = _resetGeneration
         lock.unlock()
 
         let alpha: Float
@@ -89,10 +96,20 @@ final class EQGainBox {
         let clampedAlpha = min(max(alpha, 0), 1)
 
         for i in 0..<min(bandCount, targets.count) {
-            _currentGains[i] += (_targetGains[i] - _currentGains[i]) * clampedAlpha
+            _currentGains[i] += (targets[i] - _currentGains[i]) * clampedAlpha
         }
-        return _currentGains
+        return EQGainSnapshot(
+            smoothedGains: _currentGains,
+            targetGains: targets,
+            resetGeneration: resetGeneration
+        )
     }
+}
+
+struct EQGainSnapshot {
+    let smoothedGains: [Float]
+    let targetGains: [Float]
+    let resetGeneration: UInt64
 }
 
 // MARK: - BMOEQEngine
@@ -188,6 +205,13 @@ final class BMOEQEngine {
         persistGains()
     }
 
+    /// Schedules a filter-state reset on the render thread. This is used after
+    /// seeks, route changes, and other decode discontinuities so old biquad
+    /// history is not applied to a new PCM stream position.
+    func requestRenderStateReset() {
+        gainBox.requestStateReset()
+    }
+
     // MARK: Attach / Detach
 
     /// Install the EQ tap on a new `AVPlayerItem`.
@@ -215,10 +239,11 @@ final class BMOEQEngine {
     private func installTap(on track: AVAssetTrack, for item: AVPlayerItem) {
         let ctx = TapContext(gainBox: gainBox, bandCount: Self.bandCount)
         self.tapContext = ctx
+        let retainedContext = Unmanaged.passRetained(ctx)
 
         var callbacks = MTAudioProcessingTapCallbacks(
             version: kMTAudioProcessingTapCallbacksVersion_0,
-            clientInfo: UnsafeMutableRawPointer(Unmanaged.passRetained(ctx).toOpaque()),
+            clientInfo: UnsafeMutableRawPointer(retainedContext.toOpaque()),
             init: bmoTapInit,
             finalize: bmoTapFinalize,
             prepare: bmoTapPrepare,
@@ -235,13 +260,10 @@ final class BMOEQEngine {
         )
 
         guard status == noErr, let tap = tapOut else {
+            retainedContext.release()
             print("[BMOEQEngine] MTAudioProcessingTapCreate failed: \(status)")
             return
         }
-
-        // Retain an extra reference so the tap stays alive for the TapContext's lifetime.
-        // AVMutableAudioMixInputParameters holds one reference; this is the second.
-        ctx.tapRetained = Unmanaged.passRetained(tap)
 
         let params = AVMutableAudioMixInputParameters(track: track)
         params.audioTapProcessor = tap
@@ -288,11 +310,12 @@ final class BMOEQEngine {
 /// this is what prevents clicks at render-buffer boundaries.
 final class TapContext {
     let gainBox: EQGainBox
-    var tapRetained: Unmanaged<MTAudioProcessingTap>?
 
     /// Set in `prepare`; used for accurate biquad coefficient calculation.
     var sampleRate: Float = 44_100
     var channelCount: Int = 2
+    var lastResetGeneration: UInt64 = 0
+    var inactiveFrameCounts: [Int]
 
     /// Per-band, per-channel biquad state vectors [band][channel] → (w1, w2).
     /// Persisting these across render callbacks is what prevents discontinuity buzzing.
@@ -300,6 +323,7 @@ final class TapContext {
 
     init(gainBox: EQGainBox, bandCount: Int) {
         self.gainBox     = gainBox
+        self.inactiveFrameCounts = Array(repeating: 0, count: bandCount)
         self.biquadState = Array(
             repeating: Array(repeating: (w1: Float(0), w2: Float(0)), count: 8),  // max 8 channels
             count: bandCount
@@ -312,6 +336,23 @@ final class TapContext {
             for c in biquadState[b].indices {
                 biquadState[b][c] = (0, 0)
             }
+        }
+        resetInactiveFrameCounts()
+    }
+
+    func resetInactiveFrameCounts() {
+        for index in inactiveFrameCounts.indices {
+            inactiveFrameCounts[index] = 0
+        }
+    }
+
+    func resetBandState(_ bandIndex: Int) {
+        guard biquadState.indices.contains(bandIndex) else { return }
+        for channelIndex in biquadState[bandIndex].indices {
+            biquadState[bandIndex][channelIndex] = (0, 0)
+        }
+        if inactiveFrameCounts.indices.contains(bandIndex) {
+            inactiveFrameCounts[bandIndex] = 0
         }
     }
 }
@@ -363,36 +404,59 @@ private let bmoTapProcess: MTAudioProcessingTapProcessCallback = {
     let descriptors   = BMOEQEngine.bandDescriptors  // nonisolated static constant
 
     // Obtain smoothed gains for this render quantum.
-    let gains = ctx.gainBox.read(frameCount: frameCount, sampleRate: sampleRate)
+    let snapshot = ctx.gainBox.read(frameCount: frameCount, sampleRate: sampleRate)
+    if snapshot.resetGeneration != ctx.lastResetGeneration {
+        ctx.lastResetGeneration = snapshot.resetGeneration
+        ctx.resetBiquadState()
+    }
 
     let abl = UnsafeMutableAudioBufferListPointer(bufferListInOut)
-    guard let firstBuf = abl.first, let rawData = firstBuf.mData else { return }
-
-    let channelCount = Int(firstBuf.mNumberChannels)
-    let samples = rawData.bindMemory(to: Float.self, capacity: frameCount * channelCount)
+    guard !abl.isEmpty else { return }
 
     for (bandIdx, descriptor) in descriptors.enumerated() {
-        let gainDB = bandIdx < gains.count ? gains[bandIdx] : 0
-        guard abs(gainDB) > 0.01 else {
-            // Gain is ~unity — clear state to avoid stale history on next non-unity render.
-            if bandIdx < ctx.biquadState.count {
-                for ch in 0..<min(channelCount, ctx.biquadState[bandIdx].count) {
-                    ctx.biquadState[bandIdx][ch] = (0, 0)
+        let gainDB = bandIdx < snapshot.smoothedGains.count ? snapshot.smoothedGains[bandIdx] : 0
+        let targetDB = bandIdx < snapshot.targetGains.count ? snapshot.targetGains[bandIdx] : 0
+        let isStableUnity = abs(gainDB) < 0.001 && abs(targetDB) < 0.001
+
+        guard !isStableUnity else {
+            if ctx.inactiveFrameCounts.indices.contains(bandIdx) {
+                ctx.inactiveFrameCounts[bandIdx] += frameCount
+
+                if Float(ctx.inactiveFrameCounts[bandIdx]) > sampleRate * 0.050 {
+                    ctx.resetBandState(bandIdx)
                 }
             }
             continue
         }
 
-        applyBiquadInPlace(
-            samples:      samples,
-            frameCount:   frameCount,
-            channelCount: channelCount,
-            gainDB:       gainDB,
-            frequency:    descriptor.frequency,
-            sampleRate:   sampleRate,
-            filterType:   descriptor.filterType,
-            state:        &ctx.biquadState[bandIdx]
-        )
+        if ctx.inactiveFrameCounts.indices.contains(bandIdx) {
+            ctx.inactiveFrameCounts[bandIdx] = 0
+        }
+
+        var channelOffset = 0
+        for buffer in abl {
+            guard let rawData = buffer.mData else {
+                channelOffset += max(Int(buffer.mNumberChannels), 1)
+                continue
+            }
+
+            let bufferChannelCount = max(Int(buffer.mNumberChannels), 1)
+            let samples = rawData.bindMemory(to: Float.self, capacity: frameCount * bufferChannelCount)
+
+            applyBiquadInPlace(
+                samples:            samples,
+                frameCount:         frameCount,
+                channelCount:       bufferChannelCount,
+                channelStateOffset: channelOffset,
+                gainDB:             gainDB,
+                frequency:          descriptor.frequency,
+                sampleRate:         sampleRate,
+                filterType:         descriptor.filterType,
+                state:              &ctx.biquadState[bandIdx]
+            )
+
+            channelOffset += bufferChannelCount
+        }
     }
 }
 
@@ -403,17 +467,27 @@ private let bmoTapProcess: MTAudioProcessingTapProcessCallback = {
 ///
 /// Parameters follow the Audio EQ Cookbook by Robert Bristow-Johnson.
 private func applyBiquadInPlace(
-    samples:      UnsafeMutablePointer<Float>,
-    frameCount:   Int,
-    channelCount: Int,
-    gainDB:       Float,
-    frequency:    Float,
-    sampleRate:   Float,
-    filterType:   AVAudioUnitEQFilterType,
-    state:        inout [(w1: Float, w2: Float)]  // [channelIndex]
+    samples:            UnsafeMutablePointer<Float>,
+    frameCount:         Int,
+    channelCount:       Int,
+    channelStateOffset: Int,
+    gainDB:             Float,
+    frequency:          Float,
+    sampleRate:         Float,
+    filterType:         AVAudioUnitEQFilterType,
+    state:              inout [(w1: Float, w2: Float)]  // [channelIndex]
 ) {
+    guard frameCount > 0,
+          channelCount > 0,
+          sampleRate.isFinite,
+          sampleRate > 0,
+          gainDB.isFinite else {
+        return
+    }
+
+    let safeFrequency = min(max(frequency, 20), sampleRate * 0.45)
     let A     = pow(10.0, gainDB / 40.0)  // amplitude (half-gain linear)
-    let w0    = 2.0 * Float.pi * frequency / sampleRate
+    let w0    = 2.0 * Float.pi * safeFrequency / sampleRate
     let cosW0 = cos(w0)
     let sinW0 = sin(w0)
     let sqrtA = sqrt(A)
@@ -443,6 +517,7 @@ private func applyBiquadInPlace(
 
     default:  // .parametric / peaking EQ
         let BW: Float = 1.0
+        guard abs(sinW0) > 0.000_001 else { return }
         let alpha = sinW0 * sinh(log(2) / 2 * BW * w0 / sinW0)
         b0 =  1 + alpha * A
         b1 = -2 * cosW0
@@ -457,10 +532,11 @@ private func applyBiquadInPlace(
     let ia1 = a1/a0, ia2 = a2/a0
 
     // Apply DF-II transposed biquad, per channel, with persistent state.
-    let maxCh = min(channelCount, state.count)
+    let maxCh = min(channelCount, max(state.count - channelStateOffset, 0))
     for ch in 0..<maxCh {
-        var w1 = state[ch].w1
-        var w2 = state[ch].w2
+        let stateIndex = channelStateOffset + ch
+        var w1 = state[stateIndex].w1
+        var w2 = state[stateIndex].w2
         var i  = ch
         while i < frameCount * channelCount {
             let x  = samples[i]
@@ -470,6 +546,8 @@ private func applyBiquadInPlace(
             samples[i] = y
             i += channelCount
         }
-        state[ch] = (w1, w2)  // persist for next render callback
+        if abs(w1) < 1.0e-20 { w1 = 0 }
+        if abs(w2) < 1.0e-20 { w2 = 0 }
+        state[stateIndex] = (w1, w2)  // persist for next render callback
     }
 }

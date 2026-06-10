@@ -28,6 +28,8 @@ final class PlayerViewModel {
     var playbackRate: Float { playbackService.playbackRate }
     var repeatMode: PlaybackRepeatMode { playbackService.repeatMode }
     var isShuffleEnabled: Bool { playbackService.isShuffleEnabled }
+    var isStudyModeEnabled: Bool { playbackService.isStudyModeEnabled }
+    var studyMarkers: [MediaFile.StudyMarker] { playbackService.studyMarkers }
     var errorMessage: String? { playbackService.errorMessage }
 
     var canSkipToNext: Bool { playbackService.canSkipToNext }
@@ -118,6 +120,26 @@ final class PlayerViewModel {
 
     func seek(to seconds: TimeInterval) {
         playbackService.seek(to: seconds)
+    }
+
+    func seek(to marker: MediaFile.StudyMarker) {
+        playbackService.seek(to: marker)
+    }
+
+    func setStudyModeEnabled(_ isEnabled: Bool) {
+        playbackService.setStudyModeEnabled(isEnabled)
+    }
+
+    func addStudyMarker(text: String? = nil) {
+        Task {
+            await playbackService.addStudyMarker(text: text)
+        }
+    }
+
+    func removeStudyMarker(_ markerID: MediaFile.StudyMarker.ID) {
+        Task {
+            await playbackService.removeStudyMarker(markerID)
+        }
     }
 
     func setPlaybackRate(_ rate: Float) {
