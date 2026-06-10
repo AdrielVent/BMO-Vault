@@ -7,14 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		6A6F6008113948CB99271181 /* BMOEQEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C4E4470F304774AECABDEF /* BMOEQEngine.swift */; };
 		059847BD5733F5055D4C0B10 /* MediaItemMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CAD61B8D79096317D47387 /* MediaItemMenu.swift */; };
 		2C88E1415AB962AB31D2BAD2 /* Cartridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 890A0374D7DCA7D6E47D7196 /* Cartridge.swift */; };
 		304447C22FCFDDCB00AAAF37 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304447C12FCFDDCA00AAAF37 /* WidgetKit.framework */; };
 		304447C42FCFDDCB00AAAF37 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 304447C32FCFDDCB00AAAF37 /* SwiftUI.framework */; };
 		304447D52FCFDDCE00AAAF37 /* BMOWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		30E824172FD2210C00C633E6 /* BMOWifiServerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E824162FD2210C00C633E6 /* BMOWifiServerManager.swift */; };
-		30E824182FD2210C00C633E6 /* BMOActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E824142FD2210C00C633E6 /* BMOActivityManager.swift */; };
 		30E8241C2FD2215800C633E6 /* BMOWifiServerDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E8241B2FD2215800C633E6 /* BMOWifiServerDashboard.swift */; };
 		30E8241D2FD2215800C633E6 /* BMOFaceEngineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E8241A2FD2215800C633E6 /* BMOFaceEngineView.swift */; };
 		30E8241F2FD2223000C633E6 /* Color+BMO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E8241E2FD2223000C633E6 /* Color+BMO.swift */; };
@@ -22,6 +20,7 @@
 		30E824212FD2223000C633E6 /* Color+BMO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30E8241E2FD2223000C633E6 /* Color+BMO.swift */; };
 		63500B7D20C80990A7425BB1 /* CartridgeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B5E7FF89F9D8D0ACABD976 /* CartridgeStore.swift */; };
 		64BE645A477AAF87E2191FE1 /* YouTubeKit in Frameworks */ = {isa = PBXBuildFile; productRef = 87085EFF7EA38E8559BACF67 /* YouTubeKit */; };
+		6A6F6008113948CB99271181 /* BMOEQEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C4E4470F304774AECABDEF /* BMOEQEngine.swift */; };
 		8D0000280000000000000100 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8D0000280000000000000000 /* Assets.xcassets */; };
 		8D0001010000000000000000 /* BMO_VaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000010000000000000000 /* BMO_VaultApp.swift */; };
 		8D0001030000000000000000 /* PlaybackMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000030000000000000000 /* PlaybackMode.swift */; };
@@ -100,6 +99,9 @@
 		BMO0002010000000000000001 /* MiniBMOLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */; };
 		BMO0003010000000000000001 /* BMOLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0003000000000000000001 /* BMOLiveActivityManager.swift */; };
 		BMO0004010000000000000001 /* BMOConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0004000000000000000001 /* BMOConfig.swift */; };
+		BMO0005010000000000000001 /* BMOPlaybackIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0005000000000000000001 /* BMOPlaybackIntents.swift */; };
+		BMO0005020000000000000002 /* BMOPlaybackIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0005000000000000000001 /* BMOPlaybackIntents.swift */; };
+		C4R7T0020000000000000001 /* CartridgeTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4R7T0010000000000000001 /* CartridgeTileView.swift */; };
 		DA7A99BA471447858C9EC2E2 /* CartridgesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E49FD0623B78ACC6E17712 /* CartridgesView.swift */; };
 /* End PBXBuildFile section */
 
@@ -136,13 +138,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		B0C4E4470F304774AECABDEF /* BMOEQEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOEQEngine.swift; sourceTree = "<group>"; };
 		10CAD61B8D79096317D47387 /* MediaItemMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MediaItemMenu.swift; sourceTree = "<group>"; };
 		27B5E7FF89F9D8D0ACABD976 /* CartridgeStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CartridgeStore.swift; sourceTree = "<group>"; };
 		304447BF2FCFDDCA00AAAF37 /* BMOWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BMOWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		304447C12FCFDDCA00AAAF37 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		304447C32FCFDDCB00AAAF37 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
-		30E824142FD2210C00C633E6 /* BMOActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOActivityManager.swift; sourceTree = "<group>"; };
 		30E824162FD2210C00C633E6 /* BMOWifiServerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOWifiServerManager.swift; sourceTree = "<group>"; };
 		30E8241A2FD2215800C633E6 /* BMOFaceEngineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOFaceEngineView.swift; sourceTree = "<group>"; };
 		30E8241B2FD2215800C633E6 /* BMOWifiServerDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOWifiServerDashboard.swift; sourceTree = "<group>"; };
@@ -206,6 +206,7 @@
 		8D00015C0000000000000000 /* BMOVideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOVideoPlayerView.swift; sourceTree = "<group>"; };
 		8D5B1A022B8C3E9F00000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		8D5B2A042B8C3E9F00000004 /* MediaFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaFile.swift; sourceTree = "<group>"; };
+		B0C4E4470F304774AECABDEF /* BMOEQEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOEQEngine.swift; sourceTree = "<group>"; };
 		BMO0000010000000000000001 /* BMOSoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOSoundManager.swift; sourceTree = "<group>"; };
 		BMO0000020000000000000002 /* BMOFaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOFaceView.swift; sourceTree = "<group>"; };
 		BMO0000030000000000000003 /* Its BMO Time.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = "Its BMO Time.mp3"; path = "Sounds/Its BMO Time.mp3"; sourceTree = "<group>"; };
@@ -216,6 +217,8 @@
 		BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniBMOLiveActivity.swift; path = "BMO Vault/MiniBMOLiveActivity.swift"; sourceTree = "<group>"; };
 		BMO0003000000000000000001 /* BMOLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BMOLiveActivityManager.swift; path = "BMO Vault/Services/BMOLiveActivityManager.swift"; sourceTree = "<group>"; };
 		BMO0004000000000000000001 /* BMOConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BMOConfig.swift; sourceTree = "<group>"; };
+		BMO0005000000000000000001 /* BMOPlaybackIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BMOPlaybackIntents.swift; path = "BMO Vault/BMOPlaybackIntents.swift"; sourceTree = "<group>"; };
+		C4R7T0010000000000000001 /* CartridgeTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartridgeTileView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -272,6 +275,7 @@
 			children = (
 				BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */,
 				BMO0003000000000000000001 /* BMOLiveActivityManager.swift */,
+				BMO0005000000000000000001 /* BMOPlaybackIntents.swift */,
 			);
 			name = "Recovered References";
 			sourceTree = "<group>";
@@ -330,7 +334,6 @@
 		8D0000330000000000000000 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				30E824142FD2210C00C633E6 /* BMOActivityManager.swift */,
 				30E824162FD2210C00C633E6 /* BMOWifiServerManager.swift */,
 				BMO0004000000000000000001 /* BMOConfig.swift */,
 				8D0000090000000000000000 /* URLBookmarkService.swift */,
@@ -454,6 +457,7 @@
 				8D00015C0000000000000000 /* BMOVideoPlayerView.swift */,
 				BMO0000020000000000000002 /* BMOFaceView.swift */,
 				10CAD61B8D79096317D47387 /* MediaItemMenu.swift */,
+				C4R7T0010000000000000001 /* CartridgeTileView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -603,6 +607,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				30E824202FD2223000C633E6 /* Color+BMO.swift in Sources */,
+				BMO0005020000000000000002 /* BMOPlaybackIntents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -625,7 +630,6 @@
 				8D00010B0000000000000000 /* AudioSessionManager.swift in Sources */,
 				8D00010C0000000000000000 /* PlaybackService.swift in Sources */,
 				30E824172FD2210C00C633E6 /* BMOWifiServerManager.swift in Sources */,
-				30E824182FD2210C00C633E6 /* BMOActivityManager.swift in Sources */,
 				8D00010D0000000000000000 /* NowPlayingService.swift in Sources */,
 				8D00010E0000000000000000 /* MetadataService.swift in Sources */,
 				30E8241C2FD2215800C633E6 /* BMOWifiServerDashboard.swift in Sources */,
@@ -664,11 +668,13 @@
 				BMO0001020000000000000002 /* BMOFaceView.swift in Sources */,
 				BMO0002010000000000000001 /* MiniBMOLiveActivity.swift in Sources */,
 				BMO0003010000000000000001 /* BMOLiveActivityManager.swift in Sources */,
+				BMO0005010000000000000001 /* BMOPlaybackIntents.swift in Sources */,
 				2C88E1415AB962AB31D2BAD2 /* Cartridge.swift in Sources */,
 				63500B7D20C80990A7425BB1 /* CartridgeStore.swift in Sources */,
 				6A6F6008113948CB99271181 /* BMOEQEngine.swift in Sources */,
 				DA7A99BA471447858C9EC2E2 /* CartridgesView.swift in Sources */,
 				059847BD5733F5055D4C0B10 /* MediaItemMenu.swift in Sources */,
+				C4R7T0020000000000000001 /* CartridgeTileView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -924,6 +930,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "MAIN_APP $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
@@ -954,6 +961,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.goldengoalsoccer.bmovault;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "MAIN_APP $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;

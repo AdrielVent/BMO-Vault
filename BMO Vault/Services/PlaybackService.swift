@@ -612,6 +612,10 @@ final class PlaybackService {
         player.replaceCurrentItem(with: nil)
         isPlaying = false
         stopSecurityScopedAccessIfNeeded()
+
+        Task {
+            await BMOLiveActivityManager.shared.stopActivity()
+        }
     }
 
     func stopPlaybackIfCurrentMediaDeleted(_ mediaID: UUID) {
@@ -712,6 +716,7 @@ final class PlaybackService {
             currentTime = duration
             Task {
                 await playbackPositionManager.clearPosition(for: media.id)
+                await BMOLiveActivityManager.shared.stopActivity()
             }
             stopSecurityScopedAccessIfNeeded()
             updateNowPlaying()
@@ -875,6 +880,9 @@ final class PlaybackService {
     }
 
     private func updateNowPlaying() {
+        // Live Activity updates must not be gated behind remote-command setup.
+        updateLiveActivity()
+
         guard isRemoteCommandsConfigured else { return }
         nowPlayingService.update(
             media: currentMedia,
@@ -885,6 +893,19 @@ final class PlaybackService {
             playbackRate: playbackRate,
             canSkipToNext: canSkipToNext,
             canSkipToPrevious: canSkipToPrevious
+        )
+    }
+
+    private func updateLiveActivity() {
+        guard let media = currentMedia else { return }
+        guard isPlaying || didStartCurrentItemPlayback else { return }
+
+        BMOLiveActivityManager.shared.updateActivity(
+            title: media.displayTitle,
+            artist: media.displayArtist,
+            elapsedTime: currentTime,
+            duration: duration,
+            isPlaying: isPlaying
         )
     }
 

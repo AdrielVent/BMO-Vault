@@ -94,7 +94,7 @@ struct CartridgesView: View {
                         LazyVGrid(columns: columns, spacing: 16) {
                             ForEach(cartridgeStore.cartridges) { cartridge in
                                 NavigationLink(destination: CartridgeDetailView(cartridge: cartridge).environmentObject(cartridgeStore)) {
-                                    CartridgeCardView(cartridge: cartridge)
+                                    CartridgeTileView(cartridge: cartridge, itemCount: cartridge.mediaIDs.count)
                                 }
                             }
                         }
@@ -159,38 +159,6 @@ struct CartridgesView: View {
         }
         if let first = mediaFiles.first {
             playerViewModel.play(media: first, in: mediaFiles)
-        }
-    }
-}
-
-struct CartridgeCardView: View {
-    let cartridge: Cartridge
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ZStack {
-                Rectangle()
-                    .fill(BMOTheme.surfaceTeal.opacity(0.15))
-                    .aspectRatio(1, contentMode: .fit)
-                
-                Image(systemName: cartridge.systemIcon)
-                    .font(.system(size: 40))
-                    .foregroundStyle(BMOTheme.mint)
-            }
-            .cornerRadius(12)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(BMOTheme.surfaceTeal.opacity(0.3), lineWidth: 1)
-            )
-            
-            Text(cartridge.name)
-                .font(.headline.weight(.bold))
-                .foregroundStyle(BMOTheme.textPrimary)
-                .lineLimit(1)
-            
-            Text("\(cartridge.mediaIDs.count) items")
-                .font(.caption)
-                .foregroundStyle(Color.gray.opacity(0.8))
         }
     }
 }

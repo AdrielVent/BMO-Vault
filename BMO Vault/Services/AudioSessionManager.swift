@@ -8,8 +8,9 @@ import OSLog
 ///    causes a session cycle (silence gap + possible crackling) and is avoided.
 ///  • Mode `.moviePlayback` disables voice processing and system EQ so our own
 ///    EQ tap has full control of the signal path.
-///  • Options prefer A2DP/AirPlay playback routes instead of HFP voice routes,
-///    which prevents low-bandwidth Bluetooth mode from causing buzz artifacts.
+///  • The `.playback` category routes to A2DP/AirPlay automatically; passing
+///    `.allowBluetoothA2DP`/`.allowAirPlay` explicitly is only legal with
+///    `.playAndRecord` and causes OSStatus -50 (paramErr) here.
 ///  • Activation is idempotent: calling `configureForPlayback` while the session
 ///    is already active is a no-op, preventing sample-rate cycling.
 @MainActor
@@ -45,10 +46,10 @@ final class AudioSessionManager {
             try session.setCategory(
                 .playback,
                 mode: .moviePlayback,
-                options: [.allowBluetoothA2DP, .allowAirPlay, .duckOthers]
+                options: [.duckOthers]
             )
             isCategorySet = true
-            logger.info("[AudioSession] Category set: playback / moviePlayback / A2DP + AirPlay + duckOthers")
+            logger.info("[AudioSession] Category set: playback / moviePlayback / duckOthers")
         }
 
         if !didApplyHardwarePreferences {
