@@ -1,2 +1,0 @@
-Target dependency graph (1 target)
-Target 'BMOShareExtension' in project 'BMO Vault' (no dependencies)
