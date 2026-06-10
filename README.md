@@ -1,5 +1,24 @@
 # BMO Vault
 
+Personal offline media player with YouTube search, three visual themes, and background playback.
+
+| Platform | Status |
+|----------|--------|
+| **iOS** | SwiftUI · iOS 17+ |
+| **Android** | Kotlin + Jetpack Compose · [android/README.md](android/README.md) |
+
+## Android — download for friends
+
+After the first push to `main`, grab the APK from **[GitHub Releases → android-latest](https://github.com/AdrielVent/BMO-Vault/releases/tag/android-latest)**:
+
+1. Download **`BMO-Vault-android.apk`**
+2. Allow installs from your browser (Settings → Security)
+3. Install → open **Settings** in the app → paste your **YouTube Data API v3** key
+
+Full install guide: [android/README.md](android/README.md)
+
+---
+
 Phase 1 creates the compile-ready SwiftUI skeleton for a personal offline media player. The app stores library metadata with Codable JSON rather than SwiftData because the library must be shared cleanly between the main app and Share Extension through an App Group container, and JSON keeps the first storage layer explicit, portable, easy to back up, and simple to migrate.
 
 ## Manual Xcode setup
