@@ -59,25 +59,13 @@ struct LibraryView: View {
                             .foregroundColor(BMOTheme.textPrimary)
                     }
                     .padding(12)
-                    .background(Color.white.opacity(0.1))
-                    .cornerRadius(BMOTheme.radiusCard)
+                    .bmoCard(cornerRadius: BMOTheme.radiusCard)
                     .padding(.horizontal, BMOTheme.spaceLg)
                     
-                    // Main Action
-                    Button {
+                    // Main Action — themed YouTube shelf button
+                    YouTubeShelfButton {
                         showingYouTubeSearch = true
-                    } label: {
-                        HStack {
-                            Image(systemName: "play.rectangle.fill")
-                            Text("Search YouTube")
-                                .font(.headline.weight(.bold))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
                     }
-                    .background(Color.red)
-                    .foregroundColor(Color.white)
-                    .cornerRadius(BMOTheme.radiusCard)
                     .padding(.horizontal, BMOTheme.spaceLg)
 
                     if viewModel.isLoading && viewModel.mediaFiles.isEmpty {
@@ -250,10 +238,86 @@ private struct ShelfItemCard: View {
                 .foregroundColor(BMOTheme.textPrimary)
                 .lineLimit(2)
                 .frame(width: 140, alignment: .leading)
-            
-            Text(media.isVideo ? "In Memory" : "Offline Ready")
-                .font(.caption)
-                .foregroundColor(BMOTheme.textSecondary)
+        }
+    }
+}
+
+/// Theme-skinned "Search YouTube" action:
+/// Classic — matte accent container; Void — layered charcoal;
+/// Aero — glossy clear capsule with a glowing red neon YouTube glyph.
+private struct YouTubeShelfButton: View {
+    @AppStorage("bmoTheme") private var themeRaw: String = "Classic BMO"
+    let action: () -> Void
+
+    var body: some View {
+        let mode = BMOThemeMode.from(themeRaw)
+
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: "play.rectangle.fill")
+                    .foregroundStyle(glyphColor(for: mode))
+                    .shadow(
+                        color: mode == .aero ? Color.red.opacity(0.85) : .clear,
+                        radius: mode == .aero ? 8 : 0
+                    )
+                Text("Search YouTube")
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(labelColor(for: mode))
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(container(for: mode))
+        }
+        .buttonStyle(.plain)
+        .animation(BMOTheme.themeTransition, value: themeRaw)
+    }
+
+    private func glyphColor(for mode: BMOThemeMode) -> Color {
+        switch mode {
+        case .classic: return BMOTheme.accentYellow
+        case .darkVoid: return .white
+        case .aero: return .red
+        }
+    }
+
+    private func labelColor(for mode: BMOThemeMode) -> Color {
+        switch mode {
+        case .classic: return .bmoCream
+        case .darkVoid: return .white
+        case .aero: return BMOTheme.textPrimary
+        }
+    }
+
+    @ViewBuilder
+    private func container(for mode: BMOThemeMode) -> some View {
+        switch mode {
+        case .classic:
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .fill(BMOTheme.cardSurface)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(Color.black.opacity(0.45), lineWidth: 2)
+                )
+        case .darkVoid:
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(bmoHex: "#16161A"))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.07), lineWidth: 1)
+                )
+                .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
+        case .aero:
+            Capsule(style: .continuous)
+                .fill(.ultraThinMaterial)
+                .overlay(
+                    Capsule(style: .continuous)
+                        .fill(BMOTheme.aeroShineGradient)
+                        .allowsHitTesting(false)
+                )
+                .overlay(
+                    Capsule(style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.65), lineWidth: 1.2)
+                )
         }
     }
 }
@@ -273,18 +337,14 @@ private struct QuickCartridgeCard: View {
             VStack(spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.bold))
+                    .foregroundColor(BMOTheme.textPrimary)
                 Text("\(items) items")
                     .font(.caption2)
                     .foregroundColor(BMOTheme.textSecondary)
             }
         }
         .frame(width: 100, height: 110)
-        .background(Color.white.opacity(0.05))
-        .cornerRadius(16)
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Color.white.opacity(0.1), lineWidth: 1)
-        )
+        .bmoCard(cornerRadius: 16)
     }
 }
 

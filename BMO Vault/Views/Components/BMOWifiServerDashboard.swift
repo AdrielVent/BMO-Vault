@@ -82,7 +82,7 @@ public struct BMOWifiServerDashboard: View {
             Spacer()
         }
         .padding(20)
-        .background(Color.bmoDeepBackground.ignoresSafeArea())
+        .bmoBackground()
         .navigationTitle("Network Import")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {

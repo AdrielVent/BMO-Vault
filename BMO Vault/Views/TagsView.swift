@@ -48,10 +48,10 @@ struct TagsView: View {
             .padding(18)
             .padding(.bottom, 96)
         }
-        .background(Color.bmoDeepBackground.ignoresSafeArea())
+        .bmoBackground()
         .navigationTitle("Tags")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.bmoDeepBackground, for: .navigationBar)
+        .toolbarBackground(BMOTheme.bgDark, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -213,10 +213,10 @@ private struct TagDetailView: View {
             .padding(18)
             .padding(.bottom, 96)
         }
-        .background(Color.bmoDeepBackground.ignoresSafeArea())
+        .bmoBackground()
         .navigationTitle("Tag")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.bmoDeepBackground, for: .navigationBar)
+        .toolbarBackground(BMOTheme.bgDark, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -281,7 +281,7 @@ private struct CreateTagSheet: View {
                 Spacer()
             }
             .padding(22)
-            .background(Color.bmoDeepBackground.ignoresSafeArea())
+            .bmoBackground()
             .navigationTitle("New Tag")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

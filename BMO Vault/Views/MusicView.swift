@@ -17,7 +17,7 @@ struct YouTubeLikedVideosView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.bmoDeepBackground.ignoresSafeArea()
+                Color.clear.bmoBackground()
                 
                 if !authService.isAuthenticated {
                     VStack(spacing: 20) {
@@ -100,7 +100,7 @@ struct YouTubeLikedVideosView: View {
             }
             .navigationTitle("Music")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(Color.bmoDeepBackground, for: .navigationBar)
+            .toolbarBackground(BMOTheme.bgDark, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 if authService.isAuthenticated {
@@ -312,12 +312,7 @@ struct PlaylistsView: View {
                         }
                     }
                     .padding(16)
-                    .background(Color.bmoScreenInk.opacity(0.1))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(BMOTheme.surfaceTeal.opacity(0.3), lineWidth: 1)
-                    )
-                    .cornerRadius(16)
+                    .bmoCard(cornerRadius: 16)
                     .padding(.horizontal, BMOTheme.spaceLg)
 
                     // User Cartridges

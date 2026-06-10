@@ -222,7 +222,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Color.bmoDeepBackground.ignoresSafeArea())
+            .bmoBackground()
             .tint(BMOTheme.mint)
             .padding(.bottom, BMOTheme.bottomNavInset)
             .navigationTitle("Settings")
@@ -238,7 +238,7 @@ struct SettingsView: View {
             } message: {
                 Text(diagnosticsMessage)
             }
-            .toolbarBackground(Color.bmoDeepBackground, for: .navigationBar)
+            .toolbarBackground(BMOTheme.bgDark, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .confirmationDialog("Are you sure you want to clear all downloaded media?", isPresented: $showingFormatConfirm, titleVisibility: .visible) {
                 Button("Clear Cache", role: .destructive) {

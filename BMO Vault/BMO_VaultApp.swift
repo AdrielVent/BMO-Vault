@@ -54,7 +54,7 @@ struct BMO_VaultApp: App {
     var body: some Scene {
         WindowGroup {
             RootTabView()
-                .id(bmoTheme)
+                .animation(BMOTheme.themeTransition, value: bmoTheme)
                 .environment(libraryViewModel)
                 .environment(playerViewModel)
                 .environment(tagsViewModel)
@@ -73,11 +73,12 @@ private struct RootTabView: View {
     @State private var selectedTab: RootTab = .library
     @State private var isBooting = true
     @State private var showFullPlayer = false
+    @AppStorage("bmoTheme") private var bmoTheme: String = "Classic BMO"
 
     var body: some View {
         ZStack {
-            BMOTheme.bgDark
-                .ignoresSafeArea()
+            Color.clear
+                .bmoBackground()
 
             if isBooting {
                 BMOSplashScreen {
@@ -102,26 +103,10 @@ private struct RootTabView: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .safeAreaInset(edge: .bottom) {
-                    VStack(spacing: 0) {
-                        GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
-                            .padding(.bottom, 8)
-                        
-                        // Bottom Tab Bar
-                        HStack(spacing: 0) {
-                            Spacer()
-                            TabButton(icon: "house.fill", isSelected: selectedTab == .library) { selectedTab = .library }
-                            Spacer()
-                            TabButton(icon: "gamecontroller.fill", isSelected: selectedTab == .music) { selectedTab = .music }
-                            Spacer()
-                            TabButton(icon: "gearshape.fill", isSelected: selectedTab == .settings) { selectedTab = .settings }
-                            Spacer()
-                        }
-                        .padding(.vertical, 12)
-                        .background(BMOTheme.bgDark.opacity(0.8))
-                        .clipShape(Capsule())
-                        .padding(.horizontal, BMOTheme.spaceLg)
-                        .padding(.bottom, BMOTheme.spaceLg)
-                    }
+                    BMOCommandDock(
+                        selectedTab: $selectedTab,
+                        showFullPlayer: $showFullPlayer
+                    )
                 }
                 .onChange(of: selectedTab) { _, _ in
                     BMOSoundManager.shared.playClick()
@@ -132,7 +117,7 @@ private struct RootTabView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(BMOThemeMode.from(bmoTheme) == .aero ? .light : .dark)
         .onOpenURL { url in
             guard url.scheme?.lowercased() == "bmovault" else { return }
 
@@ -155,6 +140,51 @@ private enum RootTab: Hashable {
     case player
     case music
     case settings
+}
+
+/// Single floating command dock: the active mini-player and primary tab
+/// navigation share one translucent glass capsule. Content slides underneath;
+/// an ultra-fine perimeter line keeps it legible without a heavy shadow mask.
+private struct BMOCommandDock: View {
+    @Binding var selectedTab: RootTab
+    @Binding var showFullPlayer: Bool
+    @Environment(PlayerViewModel.self) private var playerViewModel
+    @AppStorage("bmoTheme") private var bmoTheme: String = "Classic BMO"
+
+    private var hasMiniPlayer: Bool {
+        playerViewModel.currentMedia != nil
+    }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: hasMiniPlayer ? 26 : 30, style: .continuous)
+
+        VStack(spacing: 0) {
+            if hasMiniPlayer {
+                GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
+
+                Rectangle()
+                    .fill(Color.white.opacity(0.14))
+                    .frame(height: 0.5)
+            }
+
+            HStack(spacing: 0) {
+                Spacer()
+                TabButton(icon: "house.fill", isSelected: selectedTab == .library) { selectedTab = .library }
+                Spacer()
+                TabButton(icon: "gamecontroller.fill", isSelected: selectedTab == .music) { selectedTab = .music }
+                Spacer()
+                TabButton(icon: "gearshape.fill", isSelected: selectedTab == .settings) { selectedTab = .settings }
+                Spacer()
+            }
+            .padding(.vertical, 10)
+        }
+        .background(.ultraThinMaterial, in: shape)
+        .overlay(shape.strokeBorder(Color.white.opacity(0.28), lineWidth: 0.75))
+        .padding(.horizontal, BMOTheme.spaceLg)
+        .padding(.bottom, BMOTheme.spaceMd)
+        .animation(BMOTheme.themeTransition, value: bmoTheme)
+        .animation(BMOTheme.themeTransition, value: hasMiniPlayer)
+    }
 }
 
 private struct TabButton: View {

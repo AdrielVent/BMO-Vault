@@ -81,7 +81,7 @@ struct GlobalMiniPlayer: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(playerViewModel.title)
                             .font(.subheadline.weight(.bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(BMOTheme.textPrimary)
                             .lineLimit(1)
                         
                         Text(playerViewModel.subtitle)
@@ -100,13 +100,13 @@ struct GlobalMiniPlayer: View {
                     } label: {
                         Image(systemName: playerViewModel.isPlaying ? "pause.fill" : "play.fill")
                             .font(.title2)
-                            .foregroundColor(.white)
+                            .foregroundColor(BMOTheme.textPrimary)
                             .frame(width: 44, height: 44)
                     }
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(.ultraThinMaterial)
+                .contentShape(Rectangle())
                 .onTapGesture {
                     showFullPlayer = true
                 }
@@ -117,10 +117,6 @@ struct GlobalMiniPlayer: View {
                     artworkImage = await ArtworkCache.shared.imageAsync(for: media, maxPixelSize: 128)
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-            .padding(.horizontal)
-            .padding(.bottom, 8)
-            .shadow(color: .black.opacity(0.5), radius: 10, y: 5)
         }
     }
 }

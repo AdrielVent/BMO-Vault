@@ -31,11 +31,11 @@ struct MediaCardView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(media.displayTitle)
                     .font(.headline.weight(.black))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(BMOTheme.textPrimary)
                     .lineLimit(1)
                 Text(media.displayArtist)
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color.bmoCream.opacity(0.72))
+                    .foregroundStyle(BMOTheme.textSecondary)
                     .lineLimit(1)
             }
 
@@ -56,11 +56,11 @@ struct MediaCardView: View {
             if isCurrent {
                 Image(systemName: isPlaying ? "speaker.wave.2.fill" : "speaker.fill")
                     .font(.system(size: 18, weight: .black))
-                    .foregroundStyle(Color.bmoGreenButton)
+                    .foregroundStyle(BMOTheme.indicator)
             } else {
                 Text(media.durationText)
                     .font(.caption.monospacedDigit().weight(.black))
-                    .foregroundStyle(Color.bmoCream.opacity(0.8))
+                    .foregroundStyle(BMOTheme.textSecondary)
             }
         }
         .roundedHUD()

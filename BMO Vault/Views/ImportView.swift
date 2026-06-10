@@ -78,7 +78,7 @@ struct ImportView: View {
             .padding(18)
             .padding(.bottom, 96)
         }
-        .background(Color.bmoDeepBackground.ignoresSafeArea())
+        .bmoBackground()
         .navigationTitle("Import")
         .fileImporter(
             isPresented: $isFileImporterPresented,

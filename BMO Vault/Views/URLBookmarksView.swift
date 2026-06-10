@@ -55,10 +55,10 @@ struct URLBookmarksView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .background(Color.bmoDeepBackground.ignoresSafeArea())
+        .bmoBackground()
         .navigationTitle("Bookmarks")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.bmoDeepBackground, for: .navigationBar)
+        .toolbarBackground(BMOTheme.bgDark, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
     }
 
