@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct YouTubeLikedVideosView: View {
-    @EnvironmentObject private var authService: YouTubeAuthService
-    @EnvironmentObject private var youtubeViewModel: YouTubeViewModel
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(YouTubeAuthService.self) private var authService
+    @Environment(YouTubeViewModel.self) private var youtubeViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
 
     @State private var musicTracks: [YouTubeSearchResult] = []
@@ -248,7 +248,7 @@ struct MusicTrackCell: View {
 }
 
 struct PlaylistsView: View {
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     
     @State private var showingNewPlaylistSheet = false
@@ -282,7 +282,7 @@ struct PlaylistsView: View {
                                 Text("Road Trip Ready")
                                     .font(.title3.weight(.bold))
                                     .foregroundColor(BMOTheme.surfaceTeal)
-                                Text("6h 42m offline  •  120 items")
+                                Text(offlineSummary)
                                     .font(.caption)
                                     .foregroundColor(BMOTheme.textSecondary)
                             }
@@ -293,7 +293,11 @@ struct PlaylistsView: View {
                         }
                         
                         Button {
-                            // Road trip play action
+                            let queue = libraryViewModel.mediaFiles
+                            if let first = queue.first {
+                                BMOSoundManager.shared.playClick()
+                                playerViewModel.play(media: first, in: queue)
+                            }
                         } label: {
                             HStack {
                                 Image(systemName: "play.fill")
@@ -371,6 +375,17 @@ struct PlaylistsView: View {
         }
     }
     
+    /// Real totals from the on-device library — duration and item count.
+    private var offlineSummary: String {
+        let files = libraryViewModel.mediaFiles
+        guard !files.isEmpty else { return "Import media to build your pack" }
+        let totalSeconds = files.compactMap(\.duration).reduce(0, +)
+        let hours = Int(totalSeconds) / 3600
+        let minutes = (Int(totalSeconds) % 3600) / 60
+        let durationText = hours > 0 ? "\(hours)h \(minutes)m" : "\(minutes)m"
+        return "\(durationText) offline  •  \(files.count) item\(files.count == 1 ? "" : "s")"
+    }
+
     private var newPlaylistSheet: some View {
         NavigationStack {
             VStack(spacing: 20) {
@@ -457,7 +472,7 @@ struct PlaylistCardView: View {
 
 struct PlaylistDetailView: View {
     let playlist: Playlist
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     @Environment(\.dismiss) private var dismiss
     

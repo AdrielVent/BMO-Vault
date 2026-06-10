@@ -13,5 +13,8 @@ DerivedData/
 *.xcuserstate
 xcuserdata/
 
+# Local secrets — keep the .template, never the real credentials
+Config/Development.xcconfig
+
 # macOS noise
 .DS_Store

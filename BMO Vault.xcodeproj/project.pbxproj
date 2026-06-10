@@ -34,7 +34,8 @@
 		8D00010C0000000000000000 /* PlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000C0000000000000000 /* PlaybackService.swift */; };
 		8D00010D0000000000000000 /* NowPlayingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000D0000000000000000 /* NowPlayingService.swift */; };
 		8D00010E0000000000000000 /* MetadataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000E0000000000000000 /* MetadataService.swift */; };
-		8D00010F0000000000000000 /* SleepTimerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D00000F0000000000000000 /* SleepTimerService.swift */; };
+		E5V1EW010000000000000001 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5V1EW000000000000000001 /* EmptyStateView.swift */; };
+		BMO0002020000000000000002 /* MiniBMOLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BMO0002000000000000000001 /* MiniBMOLiveActivity.swift */; };
 		8D0001110000000000000000 /* TagsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000110000000000000000 /* TagsViewModel.swift */; };
 		8D0001120000000000000000 /* PlayerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000120000000000000000 /* PlayerViewModel.swift */; };
 		8D0001140000000000000000 /* LibraryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D0000140000000000000000 /* LibraryViewModel.swift */; };
@@ -161,7 +162,8 @@
 		8D00000C0000000000000000 /* PlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackService.swift; sourceTree = "<group>"; };
 		8D00000D0000000000000000 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
 		8D00000E0000000000000000 /* MetadataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetadataService.swift; sourceTree = "<group>"; };
-		8D00000F0000000000000000 /* SleepTimerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimerService.swift; sourceTree = "<group>"; };
+		E5V1EW000000000000000001 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		CF60000000000000000000D1 /* Development.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Development.xcconfig; path = Config/Development.xcconfig; sourceTree = "<group>"; };
 		8D0000100000000000000000 /* ShareExtensionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareExtensionViewModel.swift; sourceTree = "<group>"; };
 		8D0000110000000000000000 /* TagsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagsViewModel.swift; sourceTree = "<group>"; };
 		8D0000120000000000000000 /* PlayerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerViewModel.swift; sourceTree = "<group>"; };
@@ -292,6 +294,7 @@
 		8D0000300000000000000000 = {
 			isa = PBXGroup;
 			children = (
+				CF60000000000000000000D1 /* Development.xcconfig */,
 				8D0000310000000000000000 /* BMO Vault */,
 				304447C52FCFDDCB00AAAF37 /* BMOWidget */,
 				304447C02FCFDDCA00AAAF37 /* Frameworks */,
@@ -343,7 +346,6 @@
 				8D00000C0000000000000000 /* PlaybackService.swift */,
 				8D00000D0000000000000000 /* NowPlayingService.swift */,
 				8D00000E0000000000000000 /* MetadataService.swift */,
-				8D00000F0000000000000000 /* SleepTimerService.swift */,
 				8D0001550000000000000000 /* UtilityBridge.swift */,
 				8D0001580000000000000000 /* PlaybackPositionManager.swift */,
 				8D00015A0000000000000000 /* VaultStorageManager.swift */,
@@ -458,6 +460,7 @@
 				BMO0000020000000000000002 /* BMOFaceView.swift */,
 				10CAD61B8D79096317D47387 /* MediaItemMenu.swift */,
 				C4R7T0010000000000000001 /* CartridgeTileView.swift */,
+				E5V1EW000000000000000001 /* EmptyStateView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -608,6 +611,7 @@
 			files = (
 				30E824202FD2223000C633E6 /* Color+BMO.swift in Sources */,
 				BMO0005020000000000000002 /* BMOPlaybackIntents.swift in Sources */,
+				BMO0002020000000000000002 /* MiniBMOLiveActivity.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -634,7 +638,6 @@
 				8D00010E0000000000000000 /* MetadataService.swift in Sources */,
 				30E8241C2FD2215800C633E6 /* BMOWifiServerDashboard.swift in Sources */,
 				30E8241D2FD2215800C633E6 /* BMOFaceEngineView.swift in Sources */,
-				8D00010F0000000000000000 /* SleepTimerService.swift in Sources */,
 				8D0001560000000000000000 /* UtilityBridge.swift in Sources */,
 				8D0001590000000000000000 /* PlaybackPositionManager.swift in Sources */,
 				8D00015B0000000000000000 /* VaultStorageManager.swift in Sources */,
@@ -675,6 +678,7 @@
 				DA7A99BA471447858C9EC2E2 /* CartridgesView.swift in Sources */,
 				059847BD5733F5055D4C0B10 /* MediaItemMenu.swift in Sources */,
 				C4R7T0020000000000000001 /* CartridgeTileView.swift in Sources */,
+				E5V1EW010000000000000001 /* EmptyStateView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -729,6 +733,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BMOWidget/BMOWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = DVLJ527NJH;
@@ -752,8 +757,9 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -764,6 +770,7 @@
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = BMOWidget/BMOWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = DVLJ527NJH;
@@ -786,8 +793,9 @@
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -909,6 +917,7 @@
 		};
 		8D0000820000000000000000 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CF60000000000000000000D1 /* Development.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -940,6 +949,7 @@
 		};
 		8D0000830000000000000000 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CF60000000000000000000D1 /* Development.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;

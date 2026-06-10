@@ -1,6 +1,6 @@
 import ActivityKit
-import Combine
 import Foundation
+import Observation
 import UIKit
 @preconcurrency import YouTubeKit
 
@@ -45,69 +45,58 @@ enum LibraryFilter: String, CaseIterable, Identifiable {
     }
 }
 
+@Observable
 @MainActor
-final class LibraryViewModel: ObservableObject {
-    @Published var mediaFiles: [MediaFile] = []
-    @Published var playlists: [Playlist] = []
-    @Published var tags: [Tag] = []
-    @Published var urlBookmarks: [URLBookmark] = []
-    @Published var searchText = ""
-    @Published var selectedFilter: LibraryFilter = .all
-    @Published private(set) var isLoading = false
-    @Published private(set) var isImporting = false
-    @Published var lastImportReport: MediaImportReport?
-    @Published var errorMessage: String?
+final class LibraryViewModel {
+    var mediaFiles: [MediaFile] = []
+    var playlists: [Playlist] = []
+    var tags: [Tag] = []
+    var urlBookmarks: [URLBookmark] = []
+    var searchText = ""
+    var selectedFilter: LibraryFilter = .all
+    private(set) var isLoading = false
+    private(set) var isImporting = false
+    var lastImportReport: MediaImportReport?
+    var errorMessage: String?
 
-    @Published private(set) var filteredMediaFiles: [MediaFile] = []
-    private var cancellables = Set<AnyCancellable>()
-
+    @ObservationIgnored
     private let mediaLibrary: MediaLibrary
 
     init(mediaLibrary: MediaLibrary = .shared) {
         self.mediaLibrary = mediaLibrary
-        setupSearchPipeline()
         Task {
             await loadLibrary()
         }
     }
 
-    private func setupSearchPipeline() {
-        $searchText
-            .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
-            .removeDuplicates()
-            .combineLatest($mediaFiles, $selectedFilter, $tags)
-            .receive(on: RunLoop.main)
-            .map { query, files, filter, tags -> [MediaFile] in
-                var shelfFiles: [MediaFile]
-                switch filter {
-                case .all:
-                    shelfFiles = files
-                case .favorites:
-                    shelfFiles = files.filter(\.isFavorite)
-                case .recent:
-                    shelfFiles = files
-                        .filter { $0.lastPlayedAt != nil }
-                        .sorted { ($0.lastPlayedAt ?? .distantPast) > ($1.lastPlayedAt ?? .distantPast) }
-                }
+    /// Library entries matching the current filter shelf and search query.
+    /// Recomputed on demand; @Observable tracking keeps views in sync.
+    var filteredMediaFiles: [MediaFile] {
+        var shelfFiles: [MediaFile]
+        switch selectedFilter {
+        case .all:
+            shelfFiles = mediaFiles
+        case .favorites:
+            shelfFiles = mediaFiles.filter(\.isFavorite)
+        case .recent:
+            shelfFiles = mediaFiles
+                .filter { $0.lastPlayedAt != nil }
+                .sorted { ($0.lastPlayedAt ?? .distantPast) > ($1.lastPlayedAt ?? .distantPast) }
+        }
 
-                let cleanQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !cleanQuery.isEmpty else { return shelfFiles }
+        let cleanQuery = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanQuery.isEmpty else { return shelfFiles }
 
-                let lowerQuery = cleanQuery.lowercased()
-                let tagNamesByID = Dictionary(uniqueKeysWithValues: tags.map { ($0.id, $0.name.lowercased()) })
+        let lowerQuery = cleanQuery.lowercased()
+        let tagNamesByID = Dictionary(uniqueKeysWithValues: tags.map { ($0.id, $0.name.lowercased()) })
 
-                return shelfFiles.filter { media in
-                    if media.displayTitle.lowercased().contains(lowerQuery) { return true }
-                    if media.displayArtist.lowercased().contains(lowerQuery) { return true }
-                    if media.originalFilename.lowercased().contains(lowerQuery) { return true }
-                    if media.tagIDs.compactMap({ tagNamesByID[$0] }).contains(where: { $0.contains(lowerQuery) }) { return true }
-                    return false
-                }
-            }
-            .sink { [weak self] files in
-                self?.filteredMediaFiles = files
-            }
-            .store(in: &cancellables)
+        return shelfFiles.filter { media in
+            if media.displayTitle.lowercased().contains(lowerQuery) { return true }
+            if media.displayArtist.lowercased().contains(lowerQuery) { return true }
+            if media.originalFilename.lowercased().contains(lowerQuery) { return true }
+            if media.tagIDs.compactMap({ tagNamesByID[$0] }).contains(where: { $0.contains(lowerQuery) }) { return true }
+            return false
+        }
     }
 
     var favorites: [MediaFile] {
@@ -388,16 +377,18 @@ struct YouTubeSearchResult: Identifiable, Hashable {
     var durationDisplay: String?
 }
 
+@Observable
 @MainActor
-final class YouTubeSearchService: ObservableObject {
+final class YouTubeSearchService {
     // API configuration now loads dynamically from BMOConfig
+    @ObservationIgnored
     private var apiKey: String { BMOConfig.youtubeAPIKey }
     
-    @Published var results: [YouTubeSearchResult] = []
-    @Published var trendingResults: [YouTubeSearchResult] = []
-    @Published var recentSearches: [String] = []
-    @Published var isSearching: Bool = false
-    @Published var error: Error?
+    var results: [YouTubeSearchResult] = []
+    var trendingResults: [YouTubeSearchResult] = []
+    var recentSearches: [String] = []
+    var isSearching: Bool = false
+    var error: Error?
     
     init() {
         if let savedSearches = UserDefaults.standard.stringArray(forKey: "bmo_recent_searches") {
@@ -429,7 +420,9 @@ final class YouTubeSearchService: ObservableObject {
         error = nil
         
         do {
-            var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos")!
+            guard var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos") else {
+                throw URLError(.badURL)
+            }
             components.queryItems = [
                 URLQueryItem(name: "part", value: "snippet"),
                 URLQueryItem(name: "chart", value: "mostPopular"),
@@ -509,7 +502,9 @@ final class YouTubeSearchService: ObservableObject {
         error = nil
         
         do {
-            var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/search")!
+            guard var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/search") else {
+                throw URLError(.badURL)
+            }
             components.queryItems = [
                 URLQueryItem(name: "part", value: "snippet"),
                 URLQueryItem(name: "q", value: query),
@@ -569,7 +564,9 @@ final class YouTubeSearchService: ObservableObject {
     private func fetchDurations(for videoIds: [String]) async throws -> [String: String] {
         guard !videoIds.isEmpty else { return [:] }
         let idsString = videoIds.joined(separator: ",")
-        var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos")!
+        guard var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos") else {
+            throw URLError(.badURL)
+        }
         components.queryItems = [
             URLQueryItem(name: "part", value: "contentDetails"),
             URLQueryItem(name: "id", value: idsString),
@@ -677,15 +674,31 @@ extension String {
     }
 }
 
+@Observable
 @MainActor
-final class YouTubeViewModel: NSObject, ObservableObject, URLSessionDownloadDelegate {
-    @Published var searchQuery = ""
-    @Published var searchResults: [YouTubeSearchResult] = []
-    @Published var isSearching = false
-    @Published var downloadStates: [String: DownloadState] = [:]
-    @Published var error: Error?
-    
-    // Derived properties from search service
+final class YouTubeViewModel: NSObject, URLSessionDownloadDelegate {
+    var searchQuery = ""
+    var downloadStates: [String: DownloadState] = [:]
+
+    /// Errors raised by stream extraction / downloading.
+    private var downloadError: Error?
+
+    // Derived properties forwarded from the search service. @Observable
+    // tracking flows through the nested observable, so no Combine bridging
+    // is needed.
+    var searchResults: [YouTubeSearchResult] {
+        get { searchService.results }
+        set { searchService.results = newValue }
+    }
+
+    var isSearching: Bool {
+        searchService.isSearching
+    }
+
+    var error: Error? {
+        downloadError ?? searchService.error
+    }
+
     var recentSearches: [String] {
         searchService.recentSearches
     }
@@ -697,50 +710,15 @@ final class YouTubeViewModel: NSObject, ObservableObject, URLSessionDownloadDele
     private let searchService = YouTubeSearchService()
     let libraryViewModel: LibraryViewModel
     
+    @ObservationIgnored
     private var session: URLSession!
     private var activeTasks: [URLSessionTask: YouTubeSearchResult] = [:]
-    private var cancellables = Set<AnyCancellable>()
     
     weak var appDelegate: AppDelegate?
     
     init(libraryViewModel: LibraryViewModel) {
         self.libraryViewModel = libraryViewModel
         super.init()
-        
-        searchService.$results
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] results in
-                self?.searchResults = results
-            }
-            .store(in: &cancellables)
-            
-        searchService.$isSearching
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] isSearching in
-                self?.isSearching = isSearching
-            }
-            .store(in: &cancellables)
-            
-        searchService.$error
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] error in
-                self?.error = error
-            }
-            .store(in: &cancellables)
-            
-        searchService.$trendingResults
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.objectWillChange.send()
-            }
-            .store(in: &cancellables)
-            
-        searchService.$recentSearches
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.objectWillChange.send()
-            }
-            .store(in: &cancellables)
         
         let config = URLSessionConfiguration.background(withIdentifier: "com.goldengoalsoccer.bmovault.downloads")
         config.sessionSendsLaunchEvents = true
@@ -767,7 +745,9 @@ final class YouTubeViewModel: NSObject, ObservableObject, URLSessionDownloadDele
         downloadStates[video.id] = .pending
         Task {
             do {
-                let ytVideo = YouTube(videoID: video.id)
+                // Prefer the on-device extractor, then fall back to the
+                // remote extraction service when local parsing fails.
+                let ytVideo = YouTube(videoID: video.id, methods: [.local, .remote])
                 let streams = try await ytVideo.streams
                 
                 let stream = streams
@@ -786,7 +766,7 @@ final class YouTubeViewModel: NSObject, ObservableObject, URLSessionDownloadDele
                 
             } catch {
                 print("Extraction failed: \(error)")
-                self.error = error
+                self.downloadError = error
                 downloadStates[video.id] = .error(message: error.localizedDescription)
             }
         }
@@ -920,15 +900,17 @@ enum YouTubeAuthError: LocalizedError {
     }
 }
 
+@Observable
 @MainActor
-final class YouTubeAuthService: ObservableObject {
-    @Published var isAuthenticated: Bool = false
-    @Published var isAuthenticating: Bool = false
+final class YouTubeAuthService {
+    var isAuthenticated: Bool = false
+    var isAuthenticating: Bool = false
 
     private var accessToken: String?
     private var tokenExpiryDate: Date?
 
     // The Client ID is now read directly from BMOConfig.
+    @ObservationIgnored
     private var clientID: String { BMOConfig.youtubeClientID }
 
     var redirectURI: String {
@@ -969,7 +951,9 @@ final class YouTubeAuthService: ObservableObject {
         defer { isAuthenticating = false }
 
         let scope = "https://www.googleapis.com/auth/youtube.readonly"
-        var components = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth")!
+        guard var components = URLComponents(string: "https://accounts.google.com/o/oauth2/v2/auth") else {
+            throw YouTubeAuthError.invalidResponse
+        }
         components.queryItems = [
             URLQueryItem(name: "client_id", value: trimmedClientID),
             URLQueryItem(name: "redirect_uri", value: redirectURI),
@@ -1018,7 +1002,9 @@ final class YouTubeAuthService: ObservableObject {
     }
 
     private func exchangeCodeForToken(code: String) async throws {
-        let tokenURL = URL(string: "https://oauth2.googleapis.com/token")!
+        guard let tokenURL = URL(string: "https://oauth2.googleapis.com/token") else {
+            throw YouTubeAuthError.invalidResponse
+        }
         var request = URLRequest(url: tokenURL)
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
@@ -1052,8 +1038,9 @@ final class YouTubeAuthService: ObservableObject {
     /// Perform an authenticated GET. On 401, auto-logouts and throws .tokenExpired.
     private func authenticatedGet(urlString: String) async throws -> Data {
         guard let token = accessToken else { throw YouTubeAuthError.invalidToken }
+        guard let url = URL(string: urlString) else { throw YouTubeAuthError.invalidResponse }
 
-        var request = URLRequest(url: URL(string: urlString)!)
+        var request = URLRequest(url: url)
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
 
         let (data, response) = try await URLSession.shared.data(for: request)

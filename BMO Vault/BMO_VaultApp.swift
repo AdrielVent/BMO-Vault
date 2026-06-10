@@ -30,23 +30,23 @@ struct BMO_VaultApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @AppStorage("bmoTheme") private var bmoTheme: String = "Classic BMO"
     
-    @StateObject private var libraryViewModel: LibraryViewModel
+    @State private var libraryViewModel: LibraryViewModel
     @State private var playerViewModel: PlayerViewModel
 
-    @StateObject private var tagsViewModel: TagsViewModel
-    @StateObject private var youtubeViewModel: YouTubeViewModel
-    @StateObject private var youtubeAuthService: YouTubeAuthService
-    @StateObject private var cartridgeStore: CartridgeStore
+    @State private var tagsViewModel: TagsViewModel
+    @State private var youtubeViewModel: YouTubeViewModel
+    @State private var youtubeAuthService: YouTubeAuthService
+    @State private var cartridgeStore: CartridgeStore
 
     init() {
         let library = LibraryViewModel()
-        _libraryViewModel = StateObject(wrappedValue: library)
+        _libraryViewModel = State(wrappedValue: library)
         _playerViewModel = State(wrappedValue: PlayerViewModel())
 
-        _tagsViewModel = StateObject(wrappedValue: TagsViewModel())
-        _youtubeViewModel = StateObject(wrappedValue: YouTubeViewModel(libraryViewModel: library))
-        _youtubeAuthService = StateObject(wrappedValue: YouTubeAuthService())
-        _cartridgeStore = StateObject(wrappedValue: CartridgeStore())
+        _tagsViewModel = State(wrappedValue: TagsViewModel())
+        _youtubeViewModel = State(wrappedValue: YouTubeViewModel(libraryViewModel: library))
+        _youtubeAuthService = State(wrappedValue: YouTubeAuthService())
+        _cartridgeStore = State(wrappedValue: CartridgeStore())
         
         // Lightweight launch.
     }
@@ -55,12 +55,12 @@ struct BMO_VaultApp: App {
         WindowGroup {
             RootTabView()
                 .id(bmoTheme)
-                .environmentObject(libraryViewModel)
+                .environment(libraryViewModel)
                 .environment(playerViewModel)
-                .environmentObject(tagsViewModel)
-                .environmentObject(youtubeViewModel)
-                .environmentObject(youtubeAuthService)
-                .environmentObject(cartridgeStore)
+                .environment(tagsViewModel)
+                .environment(youtubeViewModel)
+                .environment(youtubeAuthService)
+                .environment(cartridgeStore)
                 .tint(BMOTheme.surfaceTeal)
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     youtubeViewModel.appDelegate = appDelegate
@@ -223,16 +223,14 @@ private struct BMOSplashScreen: View {
     }
     
     private func typeWriter() {
-        var charIndex = 0.0
-        for char in fullText {
-            DispatchQueue.main.asyncAfter(deadline: .now() + charIndex) {
+        Task { @MainActor in
+            for char in fullText {
                 displayedText.append(char)
                 BMOSoundManager.shared.playClick()
+                try? await Task.sleep(for: .milliseconds(50))
             }
-            charIndex += 0.05
-        }
-        
-        DispatchQueue.main.asyncAfter(deadline: .now() + charIndex + 1.0) {
+
+            try? await Task.sleep(for: .seconds(1))
             onFinish()
         }
     }

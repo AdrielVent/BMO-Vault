@@ -2,9 +2,9 @@ import SwiftUI
 
 struct MediaItemMenu: View {
     let media: MediaFile
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
-    @EnvironmentObject private var cartridgeStore: CartridgeStore
+    @Environment(CartridgeStore.self) private var cartridgeStore
     
     @State private var showingDeleteConfirmation = false
     

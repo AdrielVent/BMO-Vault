@@ -1,9 +1,12 @@
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class CartridgeStore: ObservableObject {
-    @Published var cartridges: [Cartridge] = []
+final class CartridgeStore {
+    var cartridges: [Cartridge] = []
     
+    @ObservationIgnored
     private let storageKey = "bmo_cartridges_store"
     
     init() {

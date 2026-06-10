@@ -1,7 +1,8 @@
-import Combine
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class TagsViewModel: ObservableObject {
-    @Published var tags: [Tag] = []
+final class TagsViewModel {
+    var tags: [Tag] = []
 }

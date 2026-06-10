@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     @State private var showingFormatConfirm = false
     @State private var showingExplanationSheet = false
@@ -278,31 +278,30 @@ struct SettingsView: View {
     }
 
     private func calculateCacheFootprint() {
+        Task {
+            let (size, sizeString) = await Task.detached(priority: .userInitiated) {
+                let fileManager = FileManager.default
+                let urls = [fileManager.bmoDocumentsDirectory]
+                var size: Int64 = 0
 
-        DispatchQueue.global(qos: .userInitiated).async {
-            let fileManager = FileManager.default
-            let urls = [fileManager.bmoDocumentsDirectory]
-            var size: Int64 = 0
-
-            for url in urls {
-                let enumerator = fileManager.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
-                while let fileURL = enumerator?.nextObject() as? URL {
-                    if let resourceValues = try? fileURL.resourceValues(forKeys: [.fileSizeKey]),
-                       let fileSize = resourceValues.fileSize {
-                        size += Int64(fileSize)
+                for url in urls {
+                    let enumerator = fileManager.enumerator(at: url, includingPropertiesForKeys: [.fileSizeKey])
+                    while let fileURL = enumerator?.nextObject() as? URL {
+                        if let resourceValues = try? fileURL.resourceValues(forKeys: [.fileSizeKey]),
+                           let fileSize = resourceValues.fileSize {
+                            size += Int64(fileSize)
+                        }
                     }
                 }
-            }
 
-            let formatter = ByteCountFormatter()
-            formatter.allowedUnits = [.useMB, .useGB]
-            formatter.countStyle = .file
-            let sizeString = formatter.string(fromByteCount: size)
+                let formatter = ByteCountFormatter()
+                formatter.allowedUnits = [.useMB, .useGB]
+                formatter.countStyle = .file
+                return (size, formatter.string(fromByteCount: size))
+            }.value
 
-            DispatchQueue.main.async {
-                self.cacheSizeBytes = size
-                self.cacheFootprint = sizeString
-            }
+            cacheSizeBytes = size
+            cacheFootprint = sizeString
         }
     }
 }
@@ -401,6 +400,6 @@ struct BMOBatteryReportSheet: View {
 #if DEBUG_PREVIEWS
 #Preview {
     SettingsView()
-        .environmentObject(LibraryViewModel())
+        .environment(LibraryViewModel())
 }
 #endif

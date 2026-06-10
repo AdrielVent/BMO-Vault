@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ImportView: View {
-    @EnvironmentObject private var viewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var viewModel
     @State private var isFileImporterPresented = false
 
     private let supportedExtensions = ["MP3", "M4A", "AAC", "WAV", "MP4", "MOV"]
@@ -190,7 +190,7 @@ private struct ImportedMediaListView: View {
 #Preview {
     NavigationStack {
         ImportView()
-            .environmentObject(LibraryViewModel())
+            .environment(LibraryViewModel())
     }
 }
 

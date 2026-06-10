@@ -1,6 +1,7 @@
 import ActivityKit
 import Foundation
 import OSLog
+import WidgetKit
 
 /// Activities are always accessed from @MainActor, so this wrapper is safe
 private class ActivityRef: @unchecked Sendable {
@@ -28,6 +29,10 @@ final class BMOLiveActivityManager {
     private let logger = Logger(subsystem: "com.goldengoalsoccer.bmovault", category: "LiveActivity")
     private let activityType = "com.goldengoalsoccer.bmovault.playback"
     private let activityRef = ActivityRef()
+
+    /// Tracks the last (title, isPlaying) pair published to the home-screen
+    /// widget so per-second elapsed-time updates don't thrash WidgetKit.
+    private var lastWidgetSnapshotKey: String?
 
     private init() {}
 
@@ -82,12 +87,14 @@ final class BMOLiveActivityManager {
                 contentState,
                 staleDate: Self.staleDate(for: contentState)
             )
+            self.publishWidgetSnapshot(for: contentState)
         }
     }
 
     /// Stops the current Live Activity
     func stopActivity() async {
         await endExistingActivityIfNeeded()
+        clearWidgetSnapshot()
         self.logger.info("Live Activity stopped")
     }
 
@@ -126,6 +133,31 @@ final class BMOLiveActivityManager {
         } catch {
             self.logger.error("Failed to start Live Activity: \(error.localizedDescription, privacy: .public)")
         }
+
+        publishWidgetSnapshot(for: contentState)
+    }
+
+    // MARK: - Home-screen widget snapshot
+
+    private func publishWidgetSnapshot(for state: MiniBMOAttributes.ContentState) {
+        let key = "\(state.title)|\(state.artist)|\(state.isPlaying)"
+        guard key != lastWidgetSnapshotKey else { return }
+        lastWidgetSnapshotKey = key
+
+        NowPlayingSnapshot(
+            title: state.title,
+            artist: state.artist,
+            isPlaying: state.isPlaying,
+            elapsedTime: state.elapsedTime,
+            duration: state.duration
+        ).save()
+        WidgetCenter.shared.reloadTimelines(ofKind: "BMOWidget")
+    }
+
+    private func clearWidgetSnapshot() {
+        lastWidgetSnapshotKey = nil
+        NowPlayingSnapshot.clear()
+        WidgetCenter.shared.reloadTimelines(ofKind: "BMOWidget")
     }
 
     private func endExistingActivityIfNeeded() async {

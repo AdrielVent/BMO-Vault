@@ -104,7 +104,7 @@ final class NowPlayingService {
         canSkipToPrevious: Bool
     ) {
         if !Thread.isMainThread {
-            DispatchQueue.main.async { [weak self] in
+            Task { @MainActor [weak self] in
                 self?.update(
                     media: media,
                     elapsedTime: elapsedTime,
@@ -157,7 +157,7 @@ final class NowPlayingService {
 
     func clear() {
         if !Thread.isMainThread {
-            DispatchQueue.main.async { [weak self] in
+            Task { @MainActor [weak self] in
                 self?.clear()
             }
             return

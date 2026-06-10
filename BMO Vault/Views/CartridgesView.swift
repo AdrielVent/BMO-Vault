@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct CartridgesView: View {
-    @EnvironmentObject private var cartridgeStore: CartridgeStore
+    @Environment(CartridgeStore.self) private var cartridgeStore
     @Environment(PlayerViewModel.self) private var playerViewModel
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     
     @State private var showingNewCartridgeSheet = false
     @State private var newCartridgeName = ""
@@ -93,7 +93,7 @@ struct CartridgesView: View {
                     } else {
                         LazyVGrid(columns: columns, spacing: 16) {
                             ForEach(cartridgeStore.cartridges) { cartridge in
-                                NavigationLink(destination: CartridgeDetailView(cartridge: cartridge).environmentObject(cartridgeStore)) {
+                                NavigationLink(destination: CartridgeDetailView(cartridge: cartridge).environment(cartridgeStore)) {
                                     CartridgeTileView(cartridge: cartridge, itemCount: cartridge.mediaIDs.count)
                                 }
                             }
@@ -165,8 +165,8 @@ struct CartridgesView: View {
 
 struct CartridgeDetailView: View {
     let cartridge: Cartridge
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
-    @EnvironmentObject private var cartridgeStore: CartridgeStore
+    @Environment(LibraryViewModel.self) private var libraryViewModel
+    @Environment(CartridgeStore.self) private var cartridgeStore
     @Environment(PlayerViewModel.self) private var playerViewModel
     
     var body: some View {

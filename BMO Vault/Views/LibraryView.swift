@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct LibraryView: View {
-    @EnvironmentObject private var viewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var viewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
-    @EnvironmentObject private var cartridgeStore: CartridgeStore
+    @Environment(CartridgeStore.self) private var cartridgeStore
+    @Environment(\.openURL) private var openURL
     @State private var showingYouTubeSearch = false
     @AppStorage("showAddFilesButton") private var showAddFilesButton: Bool = false
 
@@ -15,6 +16,8 @@ struct LibraryView: View {
     }
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
@@ -82,7 +85,11 @@ struct LibraryView: View {
                             .tint(BMOTheme.accentYellow)
                             .padding(.top, 50)
                     } else if viewModel.filteredMediaFiles.isEmpty && viewModel.searchText.isEmpty {
-                        LibraryEmptyState()
+                        EmptyStateView(
+                            icon: "tray.and.arrow.down.fill",
+                            title: "Vault is Empty",
+                            message: "Pick files from Files. BMO copies them into your private vault."
+                        )
                     } else {
                         // Smart Shelves
                         if viewModel.searchText.isEmpty {
@@ -104,7 +111,11 @@ struct LibraryView: View {
                                         .font(.title3.weight(.bold))
                                     Spacer()
                                     Button("View All") {
-                                        // Tab navigation handled via environment or tab binding in reality
+                                        // Routes through the app's deep-link handler,
+                                        // which switches RootTabView to the Cartridges tab.
+                                        if let url = URL(string: "bmovault://music") {
+                                            openURL(url)
+                                        }
                                     }
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundColor(BMOTheme.surfaceTeal)
@@ -277,44 +288,20 @@ private struct QuickCartridgeCard: View {
     }
 }
 
-private struct LibraryEmptyState: View {
-    var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "tray.and.arrow.down.fill")
-                .font(.system(size: 38, weight: .bold))
-                .foregroundStyle(BMOTheme.accentYellow)
-
-            Text("Vault is Empty")
-                .font(.headline)
-                .foregroundColor(BMOTheme.textPrimary)
-
-            Text("Pick files from Files. BMO copies them into your private vault.")
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(BMOTheme.textSecondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(24)
-        .background(Color.white.opacity(0.05))
-        .cornerRadius(BMOTheme.radiusCard)
-        .padding(.horizontal, BMOTheme.spaceLg)
-    }
-}
-
 #if DEBUG_PREVIEWS
 #Preview {
     LibraryView()
-        .environmentObject(LibraryViewModel())
-        .environmentObject(PlayerViewModel())
+        .environment(LibraryViewModel())
+        .environment(PlayerViewModel())
 }
 #endif
 
 // MARK: - YouTube SearchView
 
 struct YouTubeSearchView: View {
-    @EnvironmentObject private var viewModel: YouTubeViewModel
-    @EnvironmentObject private var authService: YouTubeAuthService
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(YouTubeViewModel.self) private var viewModel
+    @Environment(YouTubeAuthService.self) private var authService
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var activeTab: BMOTubeTab = .search
@@ -328,6 +315,8 @@ struct YouTubeSearchView: View {
     }
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         NavigationStack {
             VStack(spacing: 0) {
                 // Search bar — only visible on Search tab
@@ -760,7 +749,7 @@ struct YouTubeSearchView: View {
 // MARK: - BMO Memory Row (channels/liked — no download button)
 struct BMOMemoryRow: View {
     let video: YouTubeSearchResult
-    @ObservedObject var viewModel: YouTubeViewModel
+    var viewModel: YouTubeViewModel
 
     var body: some View {
         HStack(spacing: 12) {
@@ -809,7 +798,7 @@ struct BMOMemoryRow: View {
 
 struct YouTubeVideoRow: View {
     let video: YouTubeSearchResult
-    @ObservedObject var viewModel: YouTubeViewModel
+    var viewModel: YouTubeViewModel
 
     var body: some View {
         HStack(spacing: 12) {
@@ -989,9 +978,7 @@ private struct LocalMediaThumbMini: View {
 }
 
 struct AllMediaView: View {
-
-
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     @State private var filter: MediaFilter = .all
     
@@ -1037,7 +1024,11 @@ struct AllMediaView: View {
                 
                 if filteredMedia.isEmpty {
                     Spacer()
-                    LibraryEmptyState()
+                    EmptyStateView(
+                        icon: "tray.and.arrow.down.fill",
+                        title: "Vault is Empty",
+                        message: "Pick files from Files. BMO copies them into your private vault."
+                    )
                     Spacer()
                 } else {
                     ScrollView {

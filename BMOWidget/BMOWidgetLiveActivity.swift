@@ -3,57 +3,8 @@ import AppIntents
 import WidgetKit
 import SwiftUI
 
-// MARK: - MiniBMOAttributes (widget-local copy)
-// The main app target has an identical definition in BMO Vault/MiniBMOLiveActivity.swift.
-// Field names and types MUST stay in sync — ActivityKit matches them by their
-// encoded representation, so Live Activity updates round-trip correctly.
-struct MiniBMOAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable, Sendable {
-        var title: String
-        var artist: String
-        var progress: Double
-        var isPlaying: Bool
-        var elapsedTime: TimeInterval
-        var duration: TimeInterval
-        /// Anchor for auto-ticking timers: at `lastUpdated`, playback was
-        /// exactly `elapsedTime` into the track.
-        var lastUpdated: Date
-
-        init(
-            title: String,
-            artist: String = "",
-            progress: Double,
-            isPlaying: Bool,
-            elapsedTime: TimeInterval = 0,
-            duration: TimeInterval = 0,
-            lastUpdated: Date = Date()
-        ) {
-            self.title = title
-            self.artist = artist
-            self.progress = progress
-            self.isPlaying = isPlaying
-            self.elapsedTime = elapsedTime
-            self.duration = duration
-            self.lastUpdated = lastUpdated
-        }
-
-        /// The moment playback (virtually) started, given the anchor.
-        var startDate: Date {
-            lastUpdated.addingTimeInterval(-max(elapsedTime, 0))
-        }
-
-        /// The moment playback will end at 1x speed.
-        var endDate: Date {
-            startDate.addingTimeInterval(max(duration, elapsedTime, 1))
-        }
-    }
-
-    var type: String
-
-    init(type: String) {
-        self.type = type
-    }
-}
+// MiniBMOAttributes is defined once in "BMO Vault/MiniBMOLiveActivity.swift",
+// which is compiled into both the app and this widget extension.
 
 // MARK: - Shared styling
 

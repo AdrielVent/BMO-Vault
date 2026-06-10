@@ -3,7 +3,7 @@ import UIKit
 
 struct URLBookmarksView: View {
     @Environment(\.openURL) private var openURL
-    @EnvironmentObject private var viewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var viewModel
     @AppStorage("youtubeDataAPIKey") private var youtubeDataAPIKey = ""
     @State private var youtubeDirectInput = ""
     @State private var youtubeQuery = ""
@@ -329,7 +329,7 @@ private struct YouTubeResultRow: View {
 #Preview {
     NavigationStack {
         URLBookmarksView()
-            .environmentObject(LibraryViewModel())
+            .environment(LibraryViewModel())
     }
 }
 

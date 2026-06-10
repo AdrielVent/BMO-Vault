@@ -1,0 +1,9 @@
+// Template for local development secrets.
+// 1. Copy this file to Development.xcconfig (same folder).
+// 2. Replace the placeholders with your Google Cloud Console credentials.
+//    - YOUTUBE_API_KEY: an API key with "YouTube Data API v3" enabled.
+//    - YOUTUBE_CLIENT_ID: an iOS OAuth Client ID for the app's bundle identifier.
+// Development.xcconfig is gitignored; secrets never land in version control.
+
+YOUTUBE_API_KEY = YOUR_YOUTUBE_API_KEY
+YOUTUBE_CLIENT_ID = YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com

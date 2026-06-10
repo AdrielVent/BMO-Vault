@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct TagsView: View {
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     @State private var isShowingCreateTag = false
     @State private var newTagName = ""
@@ -23,7 +23,7 @@ struct TagsView: View {
                         ForEach(libraryViewModel.tags) { tag in
                             NavigationLink {
                                 TagDetailView(tagID: tag.id)
-                                    .environmentObject(libraryViewModel)
+                                    .environment(libraryViewModel)
                                     .environment(playerViewModel)
                             } label: {
                                 TagCardView(
@@ -134,7 +134,7 @@ private struct TagCardView: View {
 }
 
 private struct TagDetailView: View {
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(PlayerViewModel.self) private var playerViewModel
     let tagID: Tag.ID
 
@@ -321,7 +321,7 @@ private enum TagPalette {
 #Preview {
     NavigationStack {
         TagsView()
-            .environmentObject(LibraryViewModel())
+            .environment(LibraryViewModel())
             .environment(PlayerViewModel())
     }
 }

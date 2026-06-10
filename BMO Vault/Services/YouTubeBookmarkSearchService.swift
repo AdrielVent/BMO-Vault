@@ -7,7 +7,12 @@ struct YouTubeBookmarkSearchResult: Identifiable, Hashable, Sendable {
     let publishedAt: Date?
 
     var watchURL: URL {
-        URL(string: "https://www.youtube.com/watch?v=\(id)")!
+        var components = URLComponents()
+        components.scheme = "https"
+        components.host = "www.youtube.com"
+        components.path = "/watch"
+        components.queryItems = [URLQueryItem(name: "v", value: id)]
+        return components.url ?? URL(fileURLWithPath: "/")
     }
 }
 

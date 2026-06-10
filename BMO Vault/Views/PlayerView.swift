@@ -5,9 +5,9 @@ import UniformTypeIdentifiers
 struct PlayerView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(PlayerViewModel.self) private var viewModel
-    @EnvironmentObject private var tagsViewModel: TagsViewModel
-    @EnvironmentObject private var cartridgeStore: CartridgeStore
-    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(TagsViewModel.self) private var tagsViewModel
+    @Environment(CartridgeStore.self) private var cartridgeStore
+    @Environment(LibraryViewModel.self) private var libraryViewModel
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var pendingSeekTime: TimeInterval = 0
     @State private var isSeeking = false
@@ -244,7 +244,8 @@ struct PlayerView: View {
             }
             .onChange(of: viewModel.currentMedia) { _, _ in
                 isGlitching = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(500))
                     isGlitching = false
                 }
             }
@@ -296,8 +297,24 @@ struct PlayerView: View {
                 .cornerRadius(12)
             }
             
-            Button {
-                // Add to Cartridge action
+            Menu {
+                if let media = viewModel.currentMedia {
+                    ForEach(cartridgeStore.cartridges) { cartridge in
+                        let inCartridge = cartridge.mediaIDs.contains(media.id)
+                        Button {
+                            BMOSoundManager.shared.playClick()
+                            if inCartridge {
+                                cartridgeStore.removeMedia(media.id, from: cartridge.id)
+                            } else {
+                                cartridgeStore.addMedia(media.id, to: cartridge.id)
+                            }
+                        } label: {
+                            Label(cartridge.name, systemImage: inCartridge ? "checkmark.circle.fill" : "circle")
+                        }
+                    }
+                } else {
+                    Text("Nothing playing")
+                }
             } label: {
                 VStack {
                     Image(systemName: "plus.square.fill.on.square.fill")
