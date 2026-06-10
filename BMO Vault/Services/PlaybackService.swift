@@ -37,7 +37,7 @@ final class PlaybackService {
     private let audioSessionManager: AudioSessionManager
     private let nowPlayingService: NowPlayingService
     private let playbackPositionManager: PlaybackPositionManager
-    private let logger = Logger(subsystem: "com.adrielvent5.bmovault", category: "Playback")
+    private let logger = Logger(subsystem: "com.goldengoalsoccer.bmovault", category: "Playback")
     private var orderedQueue: [MediaFile] = []
     private var timeObserverToken: Any?
     private var endObserver: NSObjectProtocol?

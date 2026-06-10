@@ -10,7 +10,7 @@ final class BMOSoundManager: ObservableObject {
 
     private var audioPlayers: [URL: AVAudioPlayer] = [:]
     private var hapticEngine: CHHapticEngine?
-    private let logger = Logger(subsystem: "com.adrielvent5.bmovault", category: "Sound")
+    private let logger = Logger(subsystem: "com.goldengoalsoccer.bmovault", category: "Sound")
 
     private init() {
         prepareHaptics()

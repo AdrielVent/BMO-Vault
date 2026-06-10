@@ -27,7 +27,7 @@ final class AudioSessionManager {
     private var isCategorySet = false
     private var isActive = false
     private var didApplyHardwarePreferences = false
-    private let logger = Logger(subsystem: "com.adrielvent5.bmovault", category: "AudioSession")
+    private let logger = Logger(subsystem: "com.goldengoalsoccer.bmovault", category: "AudioSession")
 
     private init() {}
 

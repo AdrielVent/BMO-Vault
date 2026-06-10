@@ -6,9 +6,9 @@ import OSLog
 private class ActivityRef: @unchecked Sendable {
     var activity: Activity<MiniBMOAttributes>?
 
-    nonisolated func updateActivity(_ contentState: MiniBMOAttributes.ContentState) async {
+    nonisolated func updateActivity(_ contentState: MiniBMOAttributes.ContentState, staleDate: Date) async {
         guard let activity = activity else { return }
-        await activity.update(.init(state: contentState, staleDate: nil))
+        await activity.update(.init(state: contentState, staleDate: staleDate))
     }
 
     nonisolated func endActivity(_ contentState: MiniBMOAttributes.ContentState) async {
@@ -25,8 +25,8 @@ private class ActivityRef: @unchecked Sendable {
 final class BMOLiveActivityManager {
     static let shared = BMOLiveActivityManager()
 
-    private let logger = Logger(subsystem: "com.adrielvent5.bmovault", category: "LiveActivity")
-    private let activityType = "com.adrielvent5.bmovault.playback"
+    private let logger = Logger(subsystem: "com.goldengoalsoccer.bmovault", category: "LiveActivity")
+    private let activityType = "com.goldengoalsoccer.bmovault.playback"
     private let activityRef = ActivityRef()
 
     private init() {}
@@ -78,7 +78,10 @@ final class BMOLiveActivityManager {
                 return
             }
 
-            await self.activityRef.updateActivity(contentState)
+            await self.activityRef.updateActivity(
+                contentState,
+                staleDate: Self.staleDate(for: contentState)
+            )
         }
     }
 
@@ -115,7 +118,7 @@ final class BMOLiveActivityManager {
         do {
             let activity = try Activity.request(
                 attributes: MiniBMOAttributes(type: self.activityType),
-                content: .init(state: contentState, staleDate: nil),
+                content: .init(state: contentState, staleDate: Self.staleDate(for: contentState)),
                 pushType: nil
             )
             self.activityRef.activity = activity
@@ -159,5 +162,16 @@ final class BMOLiveActivityManager {
             duration: safeDuration,
             lastUpdated: Date()
         )
+    }
+
+    /// When updates stop (e.g. the app is force-killed), iOS marks the
+    /// activity stale at this date instead of leaving it frozen forever.
+    private static func staleDate(for state: MiniBMOAttributes.ContentState) -> Date {
+        if state.isPlaying {
+            let remaining = max(state.duration - state.elapsedTime, 0)
+            return Date().addingTimeInterval(remaining + 30)
+        }
+        // Paused: allow a generous window before going stale.
+        return Date().addingTimeInterval(3600)
     }
 }

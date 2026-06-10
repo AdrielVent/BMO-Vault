@@ -12,7 +12,6 @@ import SwiftUI
 struct BMOWidgetBundle: WidgetBundle {
     var body: some Widget {
         BMOWidget()
-        BMOWidgetControl()
         BMOWidgetLiveActivity()
     }
 }
