@@ -4,10 +4,14 @@ import UniformTypeIdentifiers
 
 struct PlayerView: View {
     @Environment(\.dismiss) private var dismiss
-    @EnvironmentObject private var viewModel: PlayerViewModel
+    @Environment(PlayerViewModel.self) private var viewModel
+    @EnvironmentObject private var tagsViewModel: TagsViewModel
+    @EnvironmentObject private var cartridgeStore: CartridgeStore
     @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var pendingSeekTime: TimeInterval = 0
     @State private var isSeeking = false
+    @State private var showLandscapeControls = false
 
     @State private var isFileImporterPresented = false
     @State private var isBMOImportAnimating = false
@@ -22,6 +26,9 @@ struct PlayerView: View {
         if viewModel.isPlaying { return .playing }
         return .sleeping
     }
+    
+    @State private var showSoundPresets = false
+    @State private var eqEngine = BMOEQEngine.shared
 
     private var shouldShowDirectImportReportError: Bool {
         guard let report = directImportReport else { return false }
@@ -40,12 +47,109 @@ struct PlayerView: View {
         timeText(viewModel.duration)
     }
 
+    private var isLandscape: Bool {
+        verticalSizeClass == .compact
+    }
+
     var body: some View {
+        if isLandscape && viewModel.currentMedia?.isVideo == true && !viewModel.isAudioOnly {
+            landscapeVideoView
+        } else {
+            portraitView
+        }
+    }
+
+    private var landscapeVideoView: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            
+            BMOVideoPlayerView(
+                player: viewModel.player,
+                title: viewModel.title,
+                isPlaying: viewModel.isPlaying
+            )
+            .ignoresSafeArea()
+            .onTapGesture {
+                withAnimation {
+                    showLandscapeControls.toggle()
+                }
+            }
+            
+            if showLandscapeControls {
+                VStack {
+                    HStack {
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "chevron.down.circle.fill")
+                                .font(.system(size: 34))
+                                .foregroundStyle(.white.opacity(0.8))
+                                .padding()
+                        }
+                        Spacer()
+                        if let currentMedia = viewModel.currentMedia {
+                            Menu {
+                                if libraryViewModel.playlists.isEmpty {
+                                    Text("No Playlists Available")
+                                } else {
+                                    ForEach(libraryViewModel.playlists) { playlist in
+                                        Button {
+                                            Task {
+                                                await libraryViewModel.addMedia(currentMedia, to: playlist)
+                                            }
+                                        } label: {
+                                            Label(playlist.name, systemImage: "text.badge.plus")
+                                        }
+                                    }
+                                }
+                            } label: {
+                                Image(systemName: "text.badge.plus")
+                                    .font(.system(size: 34))
+                                    .foregroundStyle(.white.opacity(0.8))
+                                    .padding()
+                            }
+                        }
+                    }
+                    
+                    Spacer()
+                    
+                    VStack(spacing: 12) {
+                        progressSliderView
+                        progressTimeLabelsView
+                        transportControlsView
+                    }
+                    .padding()
+                    .vaultGlassSurface(cornerRadius: 24)
+                    .padding()
+                }
+            }
+        }
+        .onAppear {
+            showLandscapeControls = false
+        }
+    }
+
+    private var portraitView: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 18) {
                     playerBezelView
+                    
+                    modeSwitchView
+                    
+                    mediaInfoView
+                    
+                    progressSliderView
+                    progressTimeLabelsView
+                    
+                    transportControlsView
 
+                    secondaryControlsView
+
+                    actionButtonsView
+
+                    speedControlsView
+                    
                     if showAddFilesButton || libraryViewModel.mediaFiles.isEmpty {
                         PickToPlayPanel(
                             isImporting: viewModel.isDirectImporting,
@@ -55,14 +159,10 @@ struct PlayerView: View {
                         ) {
                             isFileImporterPresented = true
                         }
+                        .padding(.top, 24)
 
                         directImportErrorView
                     }
-                    transportControlsView
-
-                    secondaryControlsView
-
-                    speedControlsView
                     
                     playbackErrorView
 
@@ -70,6 +170,9 @@ struct PlayerView: View {
                 }
                 .padding(18)
                 .padding(.bottom, 96)
+            }
+            .sheet(isPresented: $showSoundPresets) {
+                SoundPresetsView()
             }
             .background(
                 LinearGradient(
@@ -93,11 +196,26 @@ struct PlayerView: View {
                             .foregroundStyle(.white)
                     }
                 }
+                
+                ToolbarItem(placement: .topBarTrailing) {
+                    if let currentMedia = viewModel.currentMedia {
+                        Menu {
+                            MediaItemMenu(media: currentMedia)
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                                .font(.headline)
+                                .foregroundStyle(.white)
+                        }
+                    }
+                }
             }
             .task(id: viewModel.currentMedia?.id) {
-                if let data = viewModel.currentMedia?.artworkData,
-                   let img = UIImage(data: data) {
-                    dominantColor = img.dominantColor()
+                if let media = viewModel.currentMedia {
+                    if let img = await ArtworkCache.shared.imageAsync(for: media, maxPixelSize: 128) {
+                        dominantColor = img.dominantColor()
+                    } else {
+                        dominantColor = Color.bmoDeepBackground
+                    }
                 } else {
                     dominantColor = Color.bmoDeepBackground
                 }
@@ -129,6 +247,53 @@ struct PlayerView: View {
         if shouldShowDirectImportReportError, let report = directImportReport {
             BMOInlineWarningView(message: report.summary)
         }
+    }
+
+    private var mediaInfoView: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(viewModel.title)
+                .font(.title2.weight(.black))
+                .foregroundColor(.white)
+                .lineLimit(1)
+            Text(viewModel.subtitle)
+                .font(.headline)
+                .foregroundColor(BMOTheme.surfaceTeal)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var actionButtonsView: some View {
+        HStack(spacing: 12) {
+            Button {
+                showSoundPresets = true
+            } label: {
+                VStack {
+                    Image(systemName: "dial.low.fill")
+                    Text(eqEngine.activePreset?.displayName ?? "Custom")
+                        .font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.white.opacity(0.1))
+                .cornerRadius(12)
+            }
+            
+            Button {
+                // Add to Cartridge action
+            } label: {
+                VStack {
+                    Image(systemName: "plus.square.fill.on.square.fill")
+                    Text("Add to Cartridge")
+                        .font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.white.opacity(0.1))
+                .cornerRadius(12)
+            }
+        }
+        .foregroundColor(BMOTheme.textPrimary)
     }
 
     private var transportControlsView: some View {
@@ -164,14 +329,7 @@ struct PlayerView: View {
 
     private var playerBezelView: some View {
         BMOBezelView {
-            VStack(spacing: 18) {
-                BMOFaceView(state: bmoFaceState)
-                titleStackView
-                mediaDisplayView
-                modeSwitchView
-                progressSliderView
-                progressTimeLabelsView
-            }
+            mediaDisplayView
         }
     }
 
@@ -189,19 +347,6 @@ struct PlayerView: View {
         }
     }
 
-    private var titleStackView: some View {
-        VStack(spacing: 6) {
-            Text(viewModel.title)
-                .font(.system(.title2, design: .rounded, weight: .black))
-                .lineLimit(2)
-                .multilineTextAlignment(.center)
-
-            Text(viewModel.subtitle)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.bmoScreenInk.opacity(0.68))
-        }
-    }
-
     @ViewBuilder
     private var mediaDisplayView: some View {
         if viewModel.currentMedia?.isVideo == true && !viewModel.isAudioOnly {
@@ -210,14 +355,13 @@ struct PlayerView: View {
                 title: viewModel.title,
                 isPlaying: viewModel.isPlaying
             )
+            .frame(height: 232)
             .overlay(CRTEffectOverlay())
         } else {
-            SpinningVinylView(
-                artworkData: viewModel.currentMedia?.artworkData,
-                isPlaying: viewModel.isPlaying
-            )
-            .overlay(CRTEffectOverlay())
-            .frame(height: 250)
+            BMOFaceEngineView(stateManager: PlaybackService.shared.faceStateManager)
+                .overlay(CRTEffectOverlay())
+                .frame(height: 250)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
         }
     }
 
@@ -230,7 +374,8 @@ struct PlayerView: View {
             in: 0...max(viewModel.duration, 1),
             onEditingChanged: handleSeekEditingChanged
         )
-        .tint(Color.bmoActionBlue)
+        .tint(BMOTheme.mint)
+        .padding(.horizontal, 4)
     }
 
     private var progressTimeLabelsView: some View {
@@ -240,7 +385,7 @@ struct PlayerView: View {
             Text(durationText)
         }
         .font(.caption.monospacedDigit())
-        .foregroundStyle(Color.bmoScreenInk.opacity(0.7))
+        .foregroundStyle(Color.white.opacity(0.8))
     }
 
     private var speedTitle: String {
@@ -478,7 +623,7 @@ extension PlayerView {
 
 #Preview {
     PlayerView()
-        .environmentObject(PlayerViewModel())
+        .environment(PlayerViewModel())
 }
 
 #endif
@@ -509,5 +654,154 @@ struct CRTEffectOverlay: View {
         )
         .allowsHitTesting(false)
         .blendMode(.multiply)
+    }
+}
+
+struct SoundPresetsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var eqEngine = BMOEQEngine.shared
+
+    var body: some View {
+        NavigationStack {
+            List {
+
+                // MARK: Presets
+                Section {
+                    ForEach(EQPreset.all) { preset in
+                        Button {
+                            eqEngine.applyPreset(preset)
+                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        } label: {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(preset.displayName)
+                                        .foregroundColor(BMOTheme.textPrimary)
+                                    Text(preset.description)
+                                        .font(.caption)
+                                        .foregroundColor(BMOTheme.textSecondary)
+                                }
+                                Spacer()
+                                if eqEngine.activePreset == preset {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundColor(BMOTheme.accentYellow)
+                                }
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+                } header: {
+                    Text("Presets")
+                        .foregroundColor(BMOTheme.textSecondary)
+                }
+
+                // MARK: Custom Band Sliders
+                Section {
+                    ForEach(BMOEQEngine.bands.indices, id: \.self) { i in
+                        EQBandSliderRow(
+                            label: BMOEQEngine.bands[i].label,
+                            frequency: BMOEQEngine.bands[i].frequency,
+                            gain: Binding(
+                                get: { eqEngine.bandGains[i] },
+                                set: { newVal in
+                                    var gains = eqEngine.bandGains
+                                    gains[i] = newVal
+                                    eqEngine.bandGains = gains
+                                }
+                            )
+                        )
+                    }
+                } header: {
+                    Text("Custom EQ")
+                        .foregroundColor(BMOTheme.textSecondary)
+                } footer: {
+                    Text("Changes apply in real-time. Gains persist between sessions.")
+                        .font(.caption)
+                        .foregroundColor(BMOTheme.textSecondary)
+                }
+
+                // MARK: Reset
+                Section {
+                    Button(role: .destructive) {
+                        eqEngine.applyPreset(.default)
+                        UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    } label: {
+                        Label("Reset to Flat", systemImage: "arrow.counterclockwise")
+                    }
+                }
+            }
+            .navigationTitle("Sound Presets")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Done") { dismiss() }
+                        .foregroundColor(BMOTheme.accentYellow)
+                }
+            }
+            .bmoBackground()
+            .scrollContentBackground(.hidden)
+            .tint(BMOTheme.mint)
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+// MARK: - EQ Band Slider Row
+
+private struct EQBandSliderRow: View {
+    let label: String
+    let frequency: Float
+    @Binding var gain: Float
+
+    private var freqLabel: String {
+        frequency >= 1_000
+            ? String(format: "%.0fk Hz", frequency / 1_000)
+            : String(format: "%.0f Hz", frequency)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(label)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(BMOTheme.textPrimary)
+                Text(freqLabel)
+                    .font(.caption)
+                    .foregroundColor(BMOTheme.textSecondary)
+                Spacer()
+                Text(gainText)
+                    .font(.caption.monospacedDigit())
+                    .foregroundColor(gainColor)
+                    .frame(width: 52, alignment: .trailing)
+                    .animation(.none, value: gain)
+            }
+
+            Slider(value: $gain, in: -24...24, step: 0.5) { editing in
+                if !editing {
+                    UISelectionFeedbackGenerator().selectionChanged()
+                }
+            }
+            .tint(gainColor)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(label) EQ band")
+        .accessibilityValue(gainText)
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: gain = min(gain + 1, 24)
+            case .decrement: gain = max(gain - 1, -24)
+            @unknown default: break
+            }
+        }
+    }
+
+    private var gainText: String {
+        if abs(gain) < 0.1 { return "0 dB" }
+        return String(format: "%+.1f dB", gain)
+    }
+
+    private var gainColor: Color {
+        if gain > 3  { return BMOTheme.accentYellow }
+        if gain < -3 { return Color.bmoActionBlue }
+        return BMOTheme.mint
     }
 }

@@ -3,24 +3,27 @@ import Combine
 import Foundation
 import OSLog
 import UIKit
+import Observation
 
+@Observable
 @MainActor
-final class PlaybackService: ObservableObject {
+final class PlaybackService {
     static let shared = PlaybackService()
 
-    @Published private(set) var currentMedia: MediaFile?
-    @Published private(set) var queue: [MediaFile] = []
-    @Published private(set) var currentIndex: Int?
-    @Published private(set) var isPlaying = false
-    @Published private(set) var isAudioOnly = true
-    @Published private(set) var currentTime: TimeInterval = 0
-    @Published private(set) var duration: TimeInterval = 0
-    @Published private(set) var playbackRate: Float = 1.0
-    @Published private(set) var errorMessage: String?
-    @Published var repeatMode: PlaybackRepeatMode = .off {
+    private(set) var currentMedia: MediaFile?
+    private(set) var queue: [MediaFile] = []
+    private(set) var currentIndex: Int?
+    private(set) var isPlaying = false
+    private(set) var isAudioOnly = true
+    private(set) var currentTime: TimeInterval = 0
+    private(set) var duration: TimeInterval = 0
+    private(set) var playbackRate: Float = 1.0
+    private(set) var errorMessage: String?
+    let faceStateManager = BMOFaceStateManager()
+    var repeatMode: PlaybackRepeatMode = .off {
         didSet { updateNowPlaying() }
     }
-    @Published var isShuffleEnabled = false
+    var isShuffleEnabled = false
 
     let player = AVPlayer()
 
@@ -56,9 +59,20 @@ final class PlaybackService: ObservableObject {
         self.nowPlayingService = nowPlayingService
         self.playbackPositionManager = playbackPositionManager
 
+        if let speedStr = UserDefaults.standard.string(forKey: "defaultSpeed"),
+           let speed = Float(speedStr.replacingOccurrences(of: "x", with: "")) {
+            self.playbackRate = speed
+        }
+
         player.automaticallyWaitsToMinimizeStalling = true
         addTimeObserver()
         addPlaybackObservers()
+    }
+    
+    /// Ensures the audio session is active before the first play command.
+    /// Called lazily by `startReadyItemPlayback`; safe to call multiple times.
+    private func ensureAudioSessionActive() throws {
+        try audioSessionManager.configureForPlayback(preferredRate: playbackRate)
     }
 
     var canSkipToNext: Bool {
@@ -101,9 +115,14 @@ final class PlaybackService: ObservableObject {
         }
 
         do {
-            try audioSessionManager.configureForPlayback(preferredRate: playbackRate)
+            try ensureAudioSessionActive()
             cancelFadeIfNeeded()
             player.playImmediately(atRate: playbackRate)
+            
+            // No secondary audio engine to start for Audio-Only mode.
+            // AVPlayer simply continues playing standard audio.
+            
+            player.volume = 1
             isPlaying = true
             errorMessage = nil
             updateNowPlaying()
@@ -134,13 +153,15 @@ final class PlaybackService: ObservableObject {
             toleranceBefore: .zero,
             toleranceAfter: .zero
         )
-
         updateNowPlaying()
     }
 
     func setPlaybackRate(_ rate: Float) {
         let normalizedRate = audioSessionManager.normalizedPlaybackRate(rate)
         playbackRate = normalizedRate
+        
+        let rateString = rate == 1.0 ? "1.0x" : (rate.truncatingRemainder(dividingBy: 1) == 0 ? String(format: "%.1fx", rate) : String(format: "%.2fx", rate))
+        UserDefaults.standard.set(rateString, forKey: "defaultSpeed")
 
         if isPlaying {
             player.rate = normalizedRate
@@ -153,8 +174,9 @@ final class PlaybackService: ObservableObject {
         seek(to: currentTime + seconds)
     }
 
-    func skipBackward(seconds: TimeInterval = 15) {
-        seek(to: currentTime - seconds)
+    func skipBackward() {
+        let newTime = max(0, currentTime - 15)
+        seek(to: newTime)
     }
 
     func skipToNext() {
@@ -259,6 +281,8 @@ final class PlaybackService: ObservableObject {
                 }
             }
         }
+        
+        // Volume is always 1; video layer visibility is handled by the UI layer.
 
         updateNowPlaying()
     }
@@ -403,6 +427,9 @@ final class PlaybackService: ObservableObject {
 
         let playerItem = AVPlayerItem(asset: asset)
         cancelFadeIfNeeded()
+        // Attach real-time EQ tap before the item becomes current so the
+        // audioMix is installed while AVPlayer picks up the item.
+        BMOEQEngine.shared.attach(to: playerItem)
         player.replaceCurrentItem(with: playerItem)
         observeStatus(of: playerItem, media: media, fileURL: fileURL, autoplay: autoplay, loadID: loadID)
         ensureRemoteCommandsConfigured()
@@ -520,9 +547,22 @@ final class PlaybackService: ObservableObject {
         pendingResumeTime = nil
         activePlaybackURL = nil
         player.pause()
+        // Detach EQ tap before clearing the item.
+        BMOEQEngine.shared.attach(to: nil)
         player.replaceCurrentItem(with: nil)
         isPlaying = false
         stopSecurityScopedAccessIfNeeded()
+    }
+
+    func stopPlaybackIfCurrentMediaDeleted(_ mediaID: UUID) {
+        if currentMedia?.id == mediaID {
+            clearCurrentPlayerItem()
+            currentMedia = nil
+            queue = []
+            orderedQueue = []
+            currentIndex = 0
+            updateNowPlaying()
+        }
     }
 
     private func beginSecurityScopedAccessIfAvailable(for fileURL: URL) {
@@ -617,6 +657,7 @@ final class PlaybackService: ObservableObject {
             updateNowPlaying()
         }
     }
+
 
     private func addTimeObserver() {
         timeObserverToken = player.addBMOTimeObserver(interval: 0.5) { [weak self] time in
@@ -720,7 +761,7 @@ final class PlaybackService: ObservableObject {
     private func ensureRemoteCommandsConfigured() {
         guard !isRemoteCommandsConfigured else { return }
         do {
-            try audioSessionManager.configureForPlayback(preferredRate: playbackRate)
+            try ensureAudioSessionActive()
             logger.info("Audio session configured successfully for remote commands.")
         } catch {
             logger.error("Failed to configure audio session for remote commands: \(error.localizedDescription)")
@@ -760,8 +801,9 @@ final class PlaybackService: ObservableObject {
 
     private func startReadyItemPlayback(fileURL: URL) {
         do {
-            try audioSessionManager.configureForPlayback(preferredRate: playbackRate)
+            try ensureAudioSessionActive()
             cancelFadeIfNeeded()
+            player.volume = 1
             player.playImmediately(atRate: playbackRate)
             isPlaying = true
             updateNowPlaying()

@@ -188,6 +188,13 @@ actor MediaLibrary {
     }
 
     @discardableResult
+    func setHiddenFromMemory(_ isHidden: Bool, for mediaID: MediaFile.ID) throws -> MediaFile {
+        try updateMedia(id: mediaID) { mediaFile in
+            mediaFile.isHiddenFromMemory = isHidden
+        }
+    }
+
+    @discardableResult
     func setPlaybackPreference(_ preference: MediaFile.PlaybackPreference, for mediaID: MediaFile.ID) throws -> MediaFile {
         try updateMedia(id: mediaID) { mediaFile in
             mediaFile.playbackPreference = preference

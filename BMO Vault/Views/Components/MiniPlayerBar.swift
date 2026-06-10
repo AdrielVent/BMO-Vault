@@ -41,10 +41,9 @@ struct MiniPlayerBar: View {
 }
 
 
-
 struct GlobalMiniPlayer: View {
     @Binding var showFullPlayer: Bool
-    @EnvironmentObject private var playerViewModel: PlayerViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
     @State private var artworkImage: UIImage? = nil
     
     var body: some View {
@@ -111,19 +110,17 @@ struct GlobalMiniPlayer: View {
                 .onTapGesture {
                     showFullPlayer = true
                 }
+                .contextMenu {
+                    MediaItemMenu(media: media)
+                }
                 .task(id: media.id) {
-                    if let data = media.artworkData, let img = UIImage(data: data) {
-                        await MainActor.run { artworkImage = img }
-                    } else {
-                        await MainActor.run { artworkImage = nil }
-                    }
+                    artworkImage = await ArtworkCache.shared.imageAsync(for: media, maxPixelSize: 128)
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .padding(.horizontal)
             .padding(.bottom, 8)
             .shadow(color: .black.opacity(0.5), radius: 10, y: 5)
-            .matchedGeometryEffect(id: "player", in: Namespace().wrappedValue)
         }
     }
 }

@@ -5,12 +5,13 @@ struct SpinningVinylView: View {
     let isPlaying: Bool
     
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isSpinning: Bool = false
     @State private var isVisible: Bool = false
     @State private var uiImage: UIImage? = nil
     
     private var shouldSpin: Bool {
-        isPlaying && isVisible && scenePhase == .active
+        isPlaying && isVisible && scenePhase == .active && !reduceMotion
     }
     
     var body: some View {
@@ -62,10 +63,11 @@ struct SpinningVinylView: View {
                 isSpinning = spin
             }
             .task(id: artworkData) {
-                if let data = artworkData, let img = UIImage(data: data) {
-                    await MainActor.run { self.uiImage = img }
+                if let data = artworkData {
+                    let hashString = String(data.hashValue)
+                    uiImage = await ArtworkCache.shared.imageAsync(for: "vinyl-\(hashString)", data: data, maxPixelSize: 256)
                 } else {
-                    await MainActor.run { self.uiImage = nil }
+                    uiImage = nil
                 }
             }
             .onAppear {

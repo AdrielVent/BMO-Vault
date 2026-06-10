@@ -1,10 +1,10 @@
 import SwiftUI
 
-struct MusicView: View {
+struct YouTubeLikedVideosView: View {
     @EnvironmentObject private var authService: YouTubeAuthService
     @EnvironmentObject private var youtubeViewModel: YouTubeViewModel
     @EnvironmentObject private var libraryViewModel: LibraryViewModel
-    @EnvironmentObject private var playerViewModel: PlayerViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
 
     @State private var musicTracks: [YouTubeSearchResult] = []
     @State private var isLoading = false
@@ -244,5 +244,266 @@ struct MusicTrackCell: View {
             cleaned = cleaned.replacingOccurrences(of: pattern, with: "", options: .regularExpression)
         }
         return cleaned.trimmingCharacters(in: CharacterSet(charactersIn: " -|")).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+struct PlaylistsView: View {
+    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
+    
+    @State private var showingNewPlaylistSheet = false
+    @State private var newPlaylistName = ""
+
+    let columns = [GridItem(.adaptive(minimum: 150), spacing: 16)]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: BMOTheme.spaceLg) {
+                    
+                    // Smart Shelves
+                    Text("Smart Shelves")
+                        .font(.title2.weight(.black))
+                        .foregroundStyle(BMOTheme.textPrimary)
+                        .padding(.horizontal, BMOTheme.spaceLg)
+                    
+                    VStack(spacing: BMOTheme.spaceMd) {
+                        NavigationLink(destination: YouTubeLikedVideosView()) {
+                            SmartShelfCard(title: "Liked Videos", icon: "heart.fill", color: .bmoRed)
+                        }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, BMOTheme.spaceLg)
+                    }
+                    
+                    // Road Trip Ready Banner
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Road Trip Ready")
+                                    .font(.title3.weight(.bold))
+                                    .foregroundColor(BMOTheme.surfaceTeal)
+                                Text("6h 42m offline  •  120 items")
+                                    .font(.caption)
+                                    .foregroundColor(BMOTheme.textSecondary)
+                            }
+                            Spacer()
+                            Image(systemName: "car.fill")
+                                .font(.title)
+                                .foregroundColor(BMOTheme.surfaceTeal)
+                        }
+                        
+                        Button {
+                            // Road trip play action
+                        } label: {
+                            HStack {
+                                Image(systemName: "play.fill")
+                                Text("Play Road Trip Pack")
+                                    .font(.headline)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(BMOTheme.accentYellow)
+                            .foregroundColor(BMOTheme.bgDark)
+                            .cornerRadius(8)
+                        }
+                    }
+                    .padding(16)
+                    .background(Color.bmoScreenInk.opacity(0.1))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(BMOTheme.surfaceTeal.opacity(0.3), lineWidth: 1)
+                    )
+                    .cornerRadius(16)
+                    .padding(.horizontal, BMOTheme.spaceLg)
+
+                    // User Cartridges
+                    HStack {
+                        Text("My Cartridges")
+                            .font(.title2.weight(.black))
+                            .foregroundStyle(BMOTheme.textPrimary)
+                        
+                        Spacer()
+                        
+                        Button {
+                            showingNewPlaylistSheet = true
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.title2)
+                                .foregroundStyle(BMOTheme.accentYellow)
+                        }
+                    }
+                    .padding(.horizontal, BMOTheme.spaceLg)
+
+                    if libraryViewModel.playlists.isEmpty {
+                        VStack(spacing: BMOTheme.spaceMd) {
+                            Image(systemName: "gamecontroller.fill")
+                                .font(.system(size: 40))
+                                .foregroundStyle(BMOTheme.textSecondary)
+                            Text("No Cartridges Yet")
+                                .font(.headline.weight(.bold))
+                                .foregroundStyle(BMOTheme.textPrimary)
+                            Text("Tap the + to create a new media cartridge.")
+                                .font(.caption)
+                                .foregroundStyle(BMOTheme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 40)
+                    } else {
+                        LazyVGrid(columns: columns, spacing: 16) {
+                            ForEach(libraryViewModel.playlists) { playlist in
+                                NavigationLink(destination: PlaylistDetailView(playlist: playlist)) {
+                                    PlaylistCardView(playlist: playlist)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, BMOTheme.spaceLg)
+                    }
+                }
+                .padding(.vertical, BMOTheme.spaceLg)
+                .padding(.bottom, 96) // Mini player space
+            }
+            .bmoBackground()
+            .navigationTitle("Cartridges")
+            .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showingNewPlaylistSheet) {
+                newPlaylistSheet
+            }
+        }
+    }
+    
+    private var newPlaylistSheet: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                TextField("Cartridge Name", text: $newPlaylistName)
+                    .textFieldStyle(.roundedBorder)
+                    .padding()
+                
+                ChunkyButton(tint: BMOTheme.accentYellow) {
+                    if !newPlaylistName.isEmpty {
+                        Task {
+                            let _ = await libraryViewModel.createPlaylist(named: newPlaylistName)
+                            newPlaylistName = ""
+                            showingNewPlaylistSheet = false
+                        }
+                    }
+                } label: {
+                    Text("Create")
+                        .foregroundColor(BMOTheme.bgDark)
+                }
+                Spacer()
+            }
+            .bmoBackground()
+            .navigationTitle("New Cartridge")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { showingNewPlaylistSheet = false }
+                        .foregroundStyle(BMOTheme.textSecondary)
+                }
+            }
+        }
+        .presentationDetents([.medium])
+    }
+}
+
+struct SmartShelfCard: View {
+    let title: String
+    let icon: String
+    let color: Color
+    
+    var body: some View {
+        HStack {
+            Image(systemName: icon)
+                .font(.title2)
+                .foregroundStyle(color)
+            Text(title)
+                .font(.headline.weight(.black))
+                .foregroundStyle(BMOTheme.textPrimary)
+            Spacer()
+            Image(systemName: "chevron.right")
+                .foregroundStyle(BMOTheme.textSecondary)
+        }
+        .padding()
+        .vaultGlassSurface(cornerRadius: 16)
+    }
+}
+
+struct PlaylistCardView: View {
+    let playlist: Playlist
+    
+    var body: some View {
+        VStack(alignment: .leading) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(Color.bmoMutedTeal)
+                    .aspectRatio(1, contentMode: .fill)
+                
+                Image(systemName: "music.note.list")
+                    .font(.system(size: 32, weight: .black))
+                    .foregroundStyle(Color.black.opacity(0.5))
+            }
+            
+            Text(playlist.name)
+                .font(.headline.weight(.black))
+                .foregroundStyle(BMOTheme.textPrimary)
+                .lineLimit(1)
+            
+            Text("\(playlist.mediaIDs.count) tracks")
+                .font(.subheadline)
+                .foregroundStyle(BMOTheme.textSecondary)
+        }
+    }
+}
+
+struct PlaylistDetailView: View {
+    let playlist: Playlist
+    @EnvironmentObject private var libraryViewModel: LibraryViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        List {
+            let mediaFiles = libraryViewModel.mediaFiles.filter { playlist.mediaIDs.contains($0.id) }
+            
+            if mediaFiles.isEmpty {
+                Text("Playlist is empty.")
+                    .foregroundStyle(BMOTheme.textSecondary)
+                    .listRowBackground(Color.clear)
+            } else {
+                ForEach(mediaFiles) { media in
+                    Button {
+                        playerViewModel.play(media: media, in: mediaFiles)
+                    } label: {
+                        MediaCardView(
+                            media: media,
+                            isCurrent: playerViewModel.currentMedia?.id == media.id,
+                            isPlaying: playerViewModel.currentMedia?.id == media.id && playerViewModel.isPlaying
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                }
+                .onDelete { indexSet in
+                    // In a real app we'd update the playlist to remove the media ID
+                }
+            }
+        }
+        .listStyle(.plain)
+        .bmoBackground()
+        .navigationTitle(playlist.name)
+        .toolbar {
+            ToolbarItem(placement: .destructiveAction) {
+                Button(role: .destructive) {
+                    Task {
+                        await libraryViewModel.deletePlaylist(playlist)
+                        dismiss()
+                    }
+                } label: {
+                    Image(systemName: "trash")
+                        .foregroundStyle(.red)
+                }
+            }
+        }
     }
 }

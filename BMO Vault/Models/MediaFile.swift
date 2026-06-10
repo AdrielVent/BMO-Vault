@@ -55,6 +55,7 @@ struct MediaFile: Identifiable, Codable, Hashable, Sendable {
     var lastPlayedAt: Date?
     var playCount: Int
     var isFavorite: Bool
+    var isHiddenFromMemory: Bool
     var tagIDs: [Tag.ID]
     var playbackPreference: PlaybackPreference
     var studyMarkers: [StudyMarker]
@@ -77,6 +78,7 @@ struct MediaFile: Identifiable, Codable, Hashable, Sendable {
         lastPlayedAt: Date? = nil,
         playCount: Int = 0,
         isFavorite: Bool = false,
+        isHiddenFromMemory: Bool = false,
         tagIDs: [Tag.ID] = [],
         playbackPreference: PlaybackPreference = .fullMedia,
         studyMarkers: [StudyMarker] = []
@@ -98,6 +100,7 @@ struct MediaFile: Identifiable, Codable, Hashable, Sendable {
         self.lastPlayedAt = lastPlayedAt
         self.playCount = playCount
         self.isFavorite = isFavorite
+        self.isHiddenFromMemory = isHiddenFromMemory
         self.tagIDs = tagIDs
         self.playbackPreference = playbackPreference
         self.studyMarkers = studyMarkers
@@ -123,6 +126,7 @@ extension MediaFile {
         case lastPlayedAt
         case playCount
         case isFavorite
+        case isHiddenFromMemory
         case tagIDs
         case playbackPreference
         case studyMarkers
@@ -149,6 +153,7 @@ extension MediaFile {
             lastPlayedAt: try container.decodeIfPresent(Date.self, forKey: .lastPlayedAt),
             playCount: try container.decodeIfPresent(Int.self, forKey: .playCount) ?? 0,
             isFavorite: try container.decodeIfPresent(Bool.self, forKey: .isFavorite) ?? false,
+            isHiddenFromMemory: try container.decodeIfPresent(Bool.self, forKey: .isHiddenFromMemory) ?? false,
             tagIDs: try container.decodeIfPresent([Tag.ID].self, forKey: .tagIDs) ?? [],
             playbackPreference: try container.decodeIfPresent(PlaybackPreference.self, forKey: .playbackPreference) ?? .fullMedia,
             studyMarkers: try container.decodeIfPresent([StudyMarker].self, forKey: .studyMarkers) ?? []

@@ -5,27 +5,28 @@ struct MediaCardView: View {
     let media: MediaFile
     var isCurrent = false
     var isPlaying = false
+    @State private var artworkImage: UIImage? = nil
 
     var body: some View {
         HStack(spacing: 14) {
             ZStack {
-                if let image = safeArtworkImage {
+                if let image = artworkImage {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
                         .frame(width: 54, height: 54)
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 } else {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(media.isVideo ? Color.bmoActionBlue : Color.bmoYellow)
-
-                    Image(systemName: media.isVideo ? "film.fill" : "music.note")
-                        .font(.system(size: 22, weight: .black))
-                        .foregroundStyle(.black)
+                    BMOFaceFallbackView(isVideo: media.isVideo)
+                        .frame(width: 54, height: 54)
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 }
             }
             .frame(width: 54, height: 54)
             .clipped()
+            .task(id: media.id) {
+                artworkImage = await ArtworkCache.shared.imageAsync(for: media, maxPixelSize: 128)
+            }
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(media.displayTitle)
@@ -63,15 +64,44 @@ struct MediaCardView: View {
             }
         }
         .roundedHUD()
-    }
-
-    private var safeArtworkImage: UIImage? {
-        guard let artworkData = media.artworkData,
-              artworkData.count <= 2_000_000 else {
-            return nil
+        .contextMenu {
+            MediaItemMenu(media: media)
         }
+        .onAppear {
+            if media.artworkData != nil {
+                if let cached = ArtworkCache.shared.cachedImage(for: media.id.uuidString, maxPixelSize: 128) {
+                    self.artworkImage = cached
+                }
+            }
+        }
+    }
+}
 
-        return UIImage(data: artworkData)
+struct BMOFaceFallbackView: View {
+    var isVideo: Bool
+    
+    var body: some View {
+        ZStack {
+            Rectangle()
+                .fill(isVideo ? Color.bmoActionBlue : Color.bmoYellow)
+            
+            // BMO face design
+            VStack(spacing: 4) {
+                HStack(spacing: 12) {
+                    Circle()
+                        .fill(Color.black.opacity(0.8))
+                        .frame(width: 6, height: 6)
+                    Circle()
+                        .fill(Color.black.opacity(0.8))
+                        .frame(width: 6, height: 6)
+                }
+                Rectangle()
+                    .fill(Color.black.opacity(0.8))
+                    .frame(width: 14, height: 3)
+                    .cornerRadius(1.5)
+            }
+            .offset(y: 2)
+        }
     }
 }
 

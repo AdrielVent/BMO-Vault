@@ -1,29 +1,16 @@
-import Combine
+import Observation
 import AVFoundation
 import ActivityKit
 import Foundation
 
+@Observable
 @MainActor
-final class PlayerViewModel: ObservableObject {
-    @Published private(set) var currentMedia: MediaFile?
-    @Published private(set) var isPlaying = false
-    @Published private(set) var isAudioOnly = true
-    @Published private(set) var currentTime: TimeInterval = 0
-    @Published private(set) var duration: TimeInterval = 0
-    @Published private(set) var playbackRate: Float = 1.0
-    @Published private(set) var repeatMode: PlaybackRepeatMode = .off
-    @Published private(set) var isShuffleEnabled = false
-    @Published private(set) var canSkipToNext = false
-    @Published private(set) var canSkipToPrevious = false
-    @Published private(set) var errorMessage: String?
-
-    @Published private(set) var isDirectImporting = false
-    @Published private(set) var directImportMessage: String?
+final class PlayerViewModel {
+    var isDirectImporting = false
+    var directImportMessage: String?
 
     private let playbackService: PlaybackService
-
     private let mediaLibrary: MediaLibrary
-    private var cancellables: Set<AnyCancellable> = []
 
     init(
         playbackService: PlaybackService = .shared,
@@ -31,8 +18,20 @@ final class PlayerViewModel: ObservableObject {
     ) {
         self.playbackService = playbackService
         self.mediaLibrary = mediaLibrary
-        bindPlaybackService()
     }
+
+    var currentMedia: MediaFile? { playbackService.currentMedia }
+    var isPlaying: Bool { playbackService.isPlaying }
+    var isAudioOnly: Bool { playbackService.isAudioOnly }
+    var currentTime: TimeInterval { playbackService.currentTime }
+    var duration: TimeInterval { playbackService.duration }
+    var playbackRate: Float { playbackService.playbackRate }
+    var repeatMode: PlaybackRepeatMode { playbackService.repeatMode }
+    var isShuffleEnabled: Bool { playbackService.isShuffleEnabled }
+    var errorMessage: String? { playbackService.errorMessage }
+
+    var canSkipToNext: Bool { playbackService.canSkipToNext }
+    var canSkipToPrevious: Bool { playbackService.canSkipToPrevious }
 
     var player: AVPlayer {
         playbackService.player
@@ -58,6 +57,10 @@ final class PlayerViewModel: ObservableObject {
 
     func play(media: MediaFile, in queue: [MediaFile]) {
         playbackService.play(media: media, in: queue)
+    }
+
+    func stopPlaybackIfCurrentMediaDeleted(_ mediaID: UUID) {
+        playbackService.stopPlaybackIfCurrentMediaDeleted(mediaID)
     }
 
     func importAndPlay(urls: [URL]) async -> MediaImportReport {
@@ -131,76 +134,5 @@ final class PlayerViewModel: ObservableObject {
 
     func toggleShuffle() {
         playbackService.toggleShuffle()
-    }
-
-
-
-    private func bindPlaybackService() {
-        playbackService.$currentMedia
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.currentMedia = val }
-            .store(in: &cancellables)
-
-        playbackService.$isPlaying
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.isPlaying = val }
-            .store(in: &cancellables)
-
-        playbackService.$isAudioOnly
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.isAudioOnly = val }
-            .store(in: &cancellables)
-
-        playbackService.$currentTime
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.currentTime = val }
-            .store(in: &cancellables)
-
-        playbackService.$duration
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.duration = val }
-            .store(in: &cancellables)
-
-        playbackService.$playbackRate
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.playbackRate = val }
-            .store(in: &cancellables)
-
-        playbackService.$repeatMode
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.repeatMode = val }
-            .store(in: &cancellables)
-
-        playbackService.$isShuffleEnabled
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.isShuffleEnabled = val }
-            .store(in: &cancellables)
-
-        playbackService.$errorMessage
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] val in self?.errorMessage = val }
-            .store(in: &cancellables)
-
-        Publishers.CombineLatest3(
-            playbackService.$currentIndex,
-            playbackService.$queue,
-            playbackService.$repeatMode
-        )
-        .receive(on: DispatchQueue.main)
-        .sink { [weak self] _, _, _ in
-            self?.canSkipToNext = self?.playbackService.canSkipToNext ?? false
-            self?.canSkipToPrevious = self?.playbackService.canSkipToPrevious ?? false
-        }
-        .store(in: &cancellables)
-
-        playbackService.$currentTime
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in
-                self?.canSkipToPrevious = self?.playbackService.canSkipToPrevious ?? false
-            }
-            .store(in: &cancellables)
-
-
-
     }
 }

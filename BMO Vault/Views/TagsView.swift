@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TagsView: View {
     @EnvironmentObject private var libraryViewModel: LibraryViewModel
-    @EnvironmentObject private var playerViewModel: PlayerViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
     @State private var isShowingCreateTag = false
     @State private var newTagName = ""
     @State private var selectedColorHex = TagPalette.defaultColor
@@ -24,7 +24,7 @@ struct TagsView: View {
                             NavigationLink {
                                 TagDetailView(tagID: tag.id)
                                     .environmentObject(libraryViewModel)
-                                    .environmentObject(playerViewModel)
+                                    .environment(playerViewModel)
                             } label: {
                                 TagCardView(
                                     tag: tag,
@@ -135,7 +135,7 @@ private struct TagCardView: View {
 
 private struct TagDetailView: View {
     @EnvironmentObject private var libraryViewModel: LibraryViewModel
-    @EnvironmentObject private var playerViewModel: PlayerViewModel
+    @Environment(PlayerViewModel.self) private var playerViewModel
     let tagID: Tag.ID
 
     @State private var isShowingAddMedia = false
@@ -322,7 +322,7 @@ private enum TagPalette {
     NavigationStack {
         TagsView()
             .environmentObject(LibraryViewModel())
-            .environmentObject(PlayerViewModel())
+            .environment(PlayerViewModel())
     }
 }
 

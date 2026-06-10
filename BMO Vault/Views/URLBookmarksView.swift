@@ -55,9 +55,6 @@ struct URLBookmarksView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .safeAreaInset(edge: .bottom) {
-            Color.clear.frame(height: 84)
-        }
         .background(Color.bmoDeepBackground.ignoresSafeArea())
         .navigationTitle("Bookmarks")
         .navigationBarTitleDisplayMode(.inline)

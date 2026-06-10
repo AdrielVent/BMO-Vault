@@ -15,7 +15,6 @@ struct BMOVideoPlayerView: View {
             PlayerLayerContainer(player: player)
                 .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
-        .frame(height: 232)
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(Color.black.opacity(0.64), lineWidth: 3)

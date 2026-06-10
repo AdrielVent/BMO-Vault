@@ -10,6 +10,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
             // Background task logic would go here
             task.setTaskCompleted(success: true)
         }
+        
+        application.beginReceivingRemoteControlEvents()
+        
         return true
     }
 
@@ -25,40 +28,39 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct BMO_VaultApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @AppStorage("bmoTheme") private var bmoTheme: String = "Classic BMO"
     
     @StateObject private var libraryViewModel: LibraryViewModel
-    @StateObject private var playerViewModel: PlayerViewModel
+    @State private var playerViewModel: PlayerViewModel
 
     @StateObject private var tagsViewModel: TagsViewModel
     @StateObject private var youtubeViewModel: YouTubeViewModel
     @StateObject private var youtubeAuthService: YouTubeAuthService
+    @StateObject private var cartridgeStore: CartridgeStore
 
     init() {
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.allowBluetoothHFP, .allowAirPlay])
-            try AVAudioSession.sharedInstance().setActive(true)
-        } catch {
-            print("Failed to set audio session category: \(error)")
-        }
-        
         let library = LibraryViewModel()
         _libraryViewModel = StateObject(wrappedValue: library)
-        _playerViewModel = StateObject(wrappedValue: PlayerViewModel())
+        _playerViewModel = State(wrappedValue: PlayerViewModel())
 
         _tagsViewModel = StateObject(wrappedValue: TagsViewModel())
         _youtubeViewModel = StateObject(wrappedValue: YouTubeViewModel(libraryViewModel: library))
         _youtubeAuthService = StateObject(wrappedValue: YouTubeAuthService())
+        _cartridgeStore = StateObject(wrappedValue: CartridgeStore())
+        
+        // Lightweight launch.
     }
 
     var body: some Scene {
         WindowGroup {
             RootTabView()
+                .id(bmoTheme)
                 .environmentObject(libraryViewModel)
-                .environmentObject(playerViewModel)
-
+                .environment(playerViewModel)
                 .environmentObject(tagsViewModel)
                 .environmentObject(youtubeViewModel)
                 .environmentObject(youtubeAuthService)
+                .environmentObject(cartridgeStore)
                 .tint(BMOTheme.surfaceTeal)
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                     youtubeViewModel.appDelegate = appDelegate
@@ -86,36 +88,41 @@ private struct RootTabView: View {
                 .transition(.opacity)
                 .zIndex(1)
             } else {
-                TabView(selection: $selectedTab) {
-                    LibraryView()
-                        .safeAreaInset(edge: .bottom) {
-                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
-                        }
-                        .tabItem {
-                            Label("Library", systemImage: "music.note.list")
-                        }
-                        .tag(RootTab.library)
-
-                    MusicView()
-                        .safeAreaInset(edge: .bottom) {
-                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
-                        }
-                        .tabItem {
-                            Label("Music", systemImage: "music.note.list")
-                        }
-                        .tag(RootTab.music)
-
-                    SettingsView()
-                        .safeAreaInset(edge: .bottom) {
-                            GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
-                        }
-                        .tabItem {
-                            Label("Settings", systemImage: "gearshape.fill")
-                        }
-                        .tag(RootTab.settings)
+                Group {
+                    switch selectedTab {
+                    case .library:
+                        LibraryView()
+                    case .music:
+                        CartridgesView()
+                    case .settings:
+                        SettingsView()
+                    default:
+                        EmptyView()
+                    }
                 }
-                .toolbarBackground(BMOTheme.bgDark, for: .tabBar)
-                .toolbarBackground(.visible, for: .tabBar)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .safeAreaInset(edge: .bottom) {
+                    VStack(spacing: 0) {
+                        GlobalMiniPlayer(showFullPlayer: $showFullPlayer)
+                            .padding(.bottom, 8)
+                        
+                        // Bottom Tab Bar
+                        HStack(spacing: 0) {
+                            Spacer()
+                            TabButton(icon: "house.fill", isSelected: selectedTab == .library) { selectedTab = .library }
+                            Spacer()
+                            TabButton(icon: "gamecontroller.fill", isSelected: selectedTab == .music) { selectedTab = .music }
+                            Spacer()
+                            TabButton(icon: "gearshape.fill", isSelected: selectedTab == .settings) { selectedTab = .settings }
+                            Spacer()
+                        }
+                        .padding(.vertical, 12)
+                        .background(BMOTheme.bgDark.opacity(0.8))
+                        .clipShape(Capsule())
+                        .padding(.horizontal, BMOTheme.spaceLg)
+                        .padding(.bottom, BMOTheme.spaceLg)
+                    }
+                }
                 .onChange(of: selectedTab) { _, _ in
                     BMOSoundManager.shared.playClick()
                     UISelectionFeedbackGenerator().selectionChanged()
@@ -150,21 +157,59 @@ private enum RootTab: Hashable {
     case settings
 }
 
+private struct TabButton: View {
+    let icon: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(isSelected ? BMOTheme.accentYellow : Color.gray)
+                .padding(8)
+                .background(isSelected ? Color.white.opacity(0.1) : Color.clear)
+                .clipShape(Circle())
+        }
+    }
+}
+
 private struct BMOSplashScreen: View {
     let onFinish: () -> Void
     @State private var displayedText = ""
     let fullText = "BMO OS v19.10...\nMEMORY OK...\nRETRIEVING VAULT...\nHELLO!"
     
+    /// Always-readable text color regardless of theme
+    private var bootTextColor: Color {
+        let theme = UserDefaults.standard.string(forKey: "bmoTheme") ?? "Classic BMO"
+        switch theme {
+        case "BMO Aero":
+            // Aero has a light background — use dark navy for contrast
+            return Color(red: 0/255, green: 48/255, blue: 100/255)
+        case "Dark Void":
+            // Near-black background — use bright green terminal text
+            return Color(red: 0/255, green: 255/255, blue: 128/255)
+        default:
+            // Classic BMO dark background — use BMO mint green
+            return Color(red: 43/255, green: 174/255, blue: 170/255)
+        }
+    }
+    
+    private var bootGlowColor: Color {
+        let theme = UserDefaults.standard.string(forKey: "bmoTheme") ?? "Classic BMO"
+        return theme == "BMO Aero" ? Color.clear : bootTextColor.opacity(0.4)
+    }
+    
     var body: some View {
         ZStack {
-            BMOTheme.bgDark.ignoresSafeArea()
+            Color.clear.bmoBackground()
             
             VStack(alignment: .leading) {
                 Text(displayedText)
                     .font(.custom("Menlo-Bold", size: 18))
-                    .foregroundColor(BMOTheme.surfaceTeal)
+                    .foregroundColor(bootTextColor)
                     .multilineTextAlignment(.leading)
-                    .shadow(color: BMOTheme.surfaceTeal, radius: 2)
+                    .shadow(color: bootGlowColor, radius: 4)
                 
                 Spacer()
             }

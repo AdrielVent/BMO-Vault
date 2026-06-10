@@ -28,10 +28,9 @@ struct ChunkyButton<Label: View>: View {
                     Circle()
                         .strokeBorder(Color.black.opacity(0.78), lineWidth: 4)
                 )
-                .shadow(color: .black.opacity(0.38), radius: 0, x: 0, y: 6)
                 .foregroundStyle(.black)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DeformingBMOButtonStyle())
         .accessibilityAddTraits(.isButton)
     }
 }

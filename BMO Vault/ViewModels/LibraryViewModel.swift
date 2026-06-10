@@ -276,8 +276,21 @@ final class LibraryViewModel: ObservableObject {
     }
 
     func deleteMediaFile(_ media: MediaFile) async {
+        await deleteLocalMedia(media.id)
+    }
+
+    func deleteLocalMedia(_ mediaID: UUID) async {
         do {
-            try await mediaLibrary.deleteMediaFile(media.id, removeLocalFile: true)
+            try await mediaLibrary.deleteMediaFile(mediaID, removeLocalFile: true)
+            await loadLibrary()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func removeFromMemory(_ mediaID: UUID) async {
+        do {
+            _ = try await mediaLibrary.setHiddenFromMemory(true, for: mediaID)
             await loadLibrary()
         } catch {
             errorMessage = error.localizedDescription
@@ -372,6 +385,7 @@ struct YouTubeSearchResult: Identifiable, Hashable {
     let title: String
     let channelTitle: String
     let thumbnailUrl: URL?
+    var durationDisplay: String?
 }
 
 @MainActor
@@ -442,6 +456,9 @@ final class YouTubeSearchService: ObservableObject {
                         let thumbnails: Thumbnails
                         
                         struct Thumbnails: Codable {
+                            let maxres: Thumbnail?
+                            let standard: Thumbnail?
+                            let high: Thumbnail?
                             let medium: Thumbnail?
                             let `default`: Thumbnail?
                             
@@ -455,13 +472,23 @@ final class YouTubeSearchService: ObservableObject {
             }
             
             let decodedResponse = try JSONDecoder().decode(YouTubeResponse.self, from: data)
-            self.trendingResults = decodedResponse.items.map { item in
+            let rawResults = decodedResponse.items.map { item in
                 YouTubeSearchResult(
                     id: item.id,
                     title: item.snippet.title,
                     channelTitle: item.snippet.channelTitle,
-                    thumbnailUrl: URL(string: item.snippet.thumbnails.medium?.url ?? item.snippet.thumbnails.default?.url ?? "")
+                    thumbnailUrl: URL(string: item.snippet.thumbnails.maxres?.url ?? item.snippet.thumbnails.high?.url ?? item.snippet.thumbnails.medium?.url ?? item.snippet.thumbnails.default?.url ?? ""),
+                    durationDisplay: nil
                 )
+            }
+            
+            let ids = rawResults.map { $0.id }
+            let durations = try? await fetchDurations(for: ids)
+            
+            self.trendingResults = rawResults.map { res in
+                var finalRes = res
+                finalRes.durationDisplay = durations?[res.id]
+                return finalRes
             }
         } catch {
             self.error = error
@@ -508,17 +535,28 @@ final class YouTubeSearchService: ObservableObject {
             let decoder = JSONDecoder()
             let searchResponse = try decoder.decode(YouTubeSearchAPIResponse.self, from: data)
             
-            self.results = searchResponse.items.compactMap { item in
+            let rawResults: [YouTubeSearchResult] = searchResponse.items.compactMap { item in
                 guard let videoId = item.id.videoId else { return nil }
-                let urlString = item.snippet.thumbnails.high?.url ??
+                let urlString = item.snippet.thumbnails.maxres?.url ??
+                                item.snippet.thumbnails.high?.url ??
                                 item.snippet.thumbnails.medium?.url ??
                                 item.snippet.thumbnails.default?.url ?? ""
                 return YouTubeSearchResult(
                     id: videoId,
                     title: item.snippet.title.decodingHTMLEntities(),
                     channelTitle: item.snippet.channelTitle,
-                    thumbnailUrl: URL(string: urlString)
+                    thumbnailUrl: URL(string: urlString),
+                    durationDisplay: nil
                 )
+            }
+            
+            let ids = rawResults.map { $0.id }
+            let durations = try? await fetchDurations(for: ids)
+            
+            self.results = rawResults.map { res in
+                var finalRes = res
+                finalRes.durationDisplay = durations?[res.id]
+                return finalRes
             }
         } catch {
             self.error = error
@@ -527,9 +565,50 @@ final class YouTubeSearchService: ObservableObject {
         
         isSearching = false
     }
+    
+    private func fetchDurations(for videoIds: [String]) async throws -> [String: String] {
+        guard !videoIds.isEmpty else { return [:] }
+        let idsString = videoIds.joined(separator: ",")
+        var components = URLComponents(string: "https://www.googleapis.com/youtube/v3/videos")!
+        components.queryItems = [
+            URLQueryItem(name: "part", value: "contentDetails"),
+            URLQueryItem(name: "id", value: idsString),
+            URLQueryItem(name: "key", value: apiKey)
+        ]
+        
+        guard let url = components.url else { throw URLError(.badURL) }
+        let (data, response) = try await URLSession.shared.data(from: url)
+        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        
+        let decoder = JSONDecoder()
+        let detailsResponse = try decoder.decode(YouTubeVideoDetailsResponse.self, from: data)
+        
+        var durations: [String: String] = [:]
+        for item in detailsResponse.items {
+            if let duration = item.contentDetails?.duration {
+                durations[item.id] = duration.parseISO8601Duration()
+            }
+        }
+        return durations
+    }
 }
 
 // MARK: - API Models
+private struct YouTubeVideoDetailsResponse: Decodable {
+    let items: [YouTubeVideoItem]
+}
+
+private struct YouTubeVideoItem: Decodable {
+    let id: String
+    let contentDetails: YouTubeContentDetails?
+}
+
+private struct YouTubeContentDetails: Decodable {
+    let duration: String?
+}
+
 private struct YouTubeSearchAPIResponse: Decodable {
     let items: [YouTubeSearchItem]
 }
@@ -550,6 +629,8 @@ private struct YouTubeSnippet: Decodable {
 }
 
 private struct YouTubeThumbnails: Decodable {
+    let maxres: YouTubeThumbnail?
+    let standard: YouTubeThumbnail?
     let high: YouTubeThumbnail?
     let medium: YouTubeThumbnail?
     let `default`: YouTubeThumbnail?
@@ -561,17 +642,38 @@ private struct YouTubeThumbnail: Decodable {
 
 extension String {
     func decodingHTMLEntities() -> String {
-        let options: [NSAttributedString.DocumentReadingOptionKey: Any] = [
-            .documentType: NSAttributedString.DocumentType.html,
-            .characterEncoding: String.Encoding.utf8.rawValue
-        ]
+        return self.replacingOccurrences(of: "&amp;", with: "&")
+                   .replacingOccurrences(of: "&quot;", with: "\"")
+                   .replacingOccurrences(of: "&#39;", with: "'")
+                   .replacingOccurrences(of: "&lt;", with: "<")
+                   .replacingOccurrences(of: "&gt;", with: ">")
+    }
+    
+    func parseISO8601Duration() -> String {
+        var duration = self
+        guard duration.hasPrefix("PT") else { return "" }
+        duration.removeFirst(2)
         
-        guard let data = self.data(using: .utf8),
-              let attributedString = try? NSAttributedString(data: data, options: options, documentAttributes: nil) else {
-            return self
+        var hours = 0
+        var minutes = 0
+        var seconds = 0
+        
+        func extractValue(followedBy char: Character) -> Int {
+            guard let range = duration.firstIndex(of: char) else { return 0 }
+            let val = Int(duration[..<range]) ?? 0
+            duration.removeSubrange(...range)
+            return val
         }
         
-        return attributedString.string
+        hours = extractValue(followedBy: "H")
+        minutes = extractValue(followedBy: "M")
+        seconds = extractValue(followedBy: "S")
+        
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            return String(format: "%d:%02d", minutes, seconds)
+        }
     }
 }
 
@@ -720,14 +822,35 @@ final class YouTubeViewModel: NSObject, ObservableObject, URLSessionDownloadDele
                 
                 // Import into library seamlessly!
                 var thumbnailData: Data? = nil
-                if let thumbnailUrl = video.thumbnailUrl {
+                
+                // Try alternate YouTube thumbnail qualities to avoid black boxes
+                let qualities = ["maxresdefault.jpg", "hqdefault.jpg", "mqdefault.jpg", "default.jpg"]
+                for quality in qualities {
+                    guard let url = URL(string: "https://i.ytimg.com/vi/\(video.id)/\(quality)") else { continue }
                     do {
-                        let (data, _) = try await URLSession.shared.data(from: thumbnailUrl)
-                        thumbnailData = data
+                        let (data, response) = try await URLSession.shared.data(from: url)
+                        if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
+                            // Check if it's the known 120x90 black box/placeholder (usually ~1KB)
+                            if data.count > 1500 {
+                                thumbnailData = data
+                                break
+                            }
+                        }
                     } catch {
-                        print("Failed to download thumbnail: \(error)")
+                        continue
                     }
                 }
+                
+                // Fallback to whatever URL was in the search result if the above fails
+                if thumbnailData == nil, let thumbnailUrl = video.thumbnailUrl {
+                    do {
+                        let (data, _) = try await URLSession.shared.data(from: thumbnailUrl)
+                        if data.count > 1500 { thumbnailData = data }
+                    } catch {
+                        print("Failed to download fallback thumbnail: \(error)")
+                    }
+                }
+                
                 self.libraryViewModel.importFiles(from: [destinationURL], artist: video.channelTitle, artworkData: thumbnailData)
             } catch {
                 print("Failed to prepare downloaded file: \(error)")
